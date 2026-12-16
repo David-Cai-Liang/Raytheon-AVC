@@ -21,6 +21,7 @@ from cube_pursuit.pure_pursuit import (
     PursuitParams, optical_to_vehicle, pure_pursuit_steer, target_speed,
     pixel_to_optical, range_from_size,
 )
+from cube_pursuit.color import COLOR_NAMES, central_crop, classify, color_fraction
 
 
 class CubePursuit(Node):
@@ -36,6 +37,9 @@ class CubePursuit(Node):
         d('image_topic', '/camera/color/image_raw')
         d('depth_topic', '/camera/aligned_depth_to_color/image_raw')  # '' = size-based range
         d('camera_info_topic', '/camera/color/camera_info')
+        d('target_color', '')            # '' = any; else e.g. 'red' or 'red,blue'
+        d('color_min_fraction', 0.25)    # min share of box pixels matching the color
+        d('color_crop', 0.6)             # central fraction of the box that is checked
         d('cube_size', 0.05)             # m, cube edge length (for size-based range)
         d('depth_scale', 0.001)          # 16UC1 mm -> m (ignored for 32FC1)
         d('publish_debug', True)
@@ -70,6 +74,11 @@ class CubePursuit(Node):
         self.target_class = g('target_class')
         self.lost_timeout, self.alpha = g('lost_timeout'), g('smoothing')
         self.publish_debug = g('publish_debug')
+        self.colors = [c.strip().lower() for c in str(g('target_color')).split(',') if c.strip()]
+        bad = [c for c in self.colors if c not in COLOR_NAMES]
+        if bad:
+            raise ValueError(f'unknown target_color {bad}; choose from {COLOR_NAMES}')
+        self.color_min, self.color_crop = g('color_min_fraction'), g('color_crop')
 
         from ultralytics import YOLO  # imported late so the node fails with a clear error
         self.model = YOLO(g('model_path'))
@@ -112,7 +121,7 @@ class CubePursuit(Node):
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         res = self.model.predict(frame, conf=self.conf, imgsz=self.imgsz,
                                  device=self.device or None, verbose=False)[0]
-        best = self.pick_best(res)
+        best = self.pick_best(res, frame)
         if best is None:
             return
         x1, y1, x2, y2, conf = best
@@ -131,7 +140,14 @@ class CubePursuit(Node):
             self.debug(frame, (x1, y1, x2, y2), conf, msg.header)
 
     # ---------------- perception helpers ----------------
-    def pick_best(self, res):
+    def color_ok(self, frame, box):
+        """True if no color filter is set or the box matches any target color."""
+        if not self.colors:
+            return True
+        crop = central_crop(frame, *box, keep=self.color_crop)
+        return any(color_fraction(crop, c) >= self.color_min for c in self.colors)
+
+    def pick_best(self, res, frame):
         if res.boxes is None or len(res.boxes) == 0:
             return None
         best, best_conf = None, -1.0
@@ -140,8 +156,11 @@ class CubePursuit(Node):
                 continue
             c = float(b.conf)
             if c > best_conf:
+                box = [float(v) for v in b.xyxy[0]]
+                if not self.color_ok(frame, box):
+                    continue
                 best_conf = c
-                best = (*[float(v) for v in b.xyxy[0]], c)
+                best = (*box, c)
         return best
 
     def locate(self, x1, y1, x2, y2):
@@ -192,8 +211,9 @@ class CubePursuit(Node):
     def debug(self, frame, box, conf, header):
         import cv2
         x1, y1, x2, y2 = map(int, box)
+        name, _ = classify(central_crop(frame, x1, y1, x2, y2, keep=self.color_crop))
         cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 255), 2)
-        cv2.putText(frame, f'{conf:.2f} d={math.hypot(*self.goal):.2f}m', (x1, max(15, y1 - 5)),
+        cv2.putText(frame, f'{name} {conf:.2f} d={math.hypot(*self.goal):.2f}m', (x1, max(15, y1 - 5)),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 255), 1)
         out = self.bridge.cv2_to_imgmsg(frame, 'bgr8')
         out.header = header

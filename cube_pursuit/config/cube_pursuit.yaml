@@ -6,6 +6,13 @@ cube_pursuit:
     imgsz: 640
     target_class: -1            # single-class model
 
+    # Die color filter applied to each YOLO box (HSV check on the box centre).
+    # "" = any color. One of: red orange yellow green blue purple white black,
+    # or a comma list such as "red,blue".
+    target_color: "yellow"
+    color_min_fraction: 0.25    # lower for dice with many pips / glare
+    color_crop: 0.6
+
     image_topic: /camera/color/image_raw
     depth_topic: /camera/aligned_depth_to_color/image_raw   # "" to use size-based range
     camera_info_topic: /camera/color/camera_info
