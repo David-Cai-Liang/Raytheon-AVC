@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cube Studio · 黑方块采集</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182725;--muted:#5b706c;--paper:#fff;--line:#d7e2de;--green:#006c56;--mint:#dcf4e9;--orange:#b45414}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:22px 30px 42px}
+header,.row,.brand,.bar{display:flex;align-items:center;gap:11px}
+header,.bar{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:22px}
+.brand{font-weight:730;font-size:21px;letter-spacing:-.6px}
+.brand svg{width:33px;height:33px}
+small,.sub{color:var(--muted);font-size:13px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #ccd9d4;border-radius:9px;padding:9px 14px;min-width:0}
+button,select{cursor:pointer;font-weight:600}
+button:not(:disabled):hover{border-color:var(--green);background:#ebf8f3}
+button:disabled{opacity:.48;cursor:not-allowed}
+[hidden]{display:none!important}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:not(:disabled):hover{background:#005442}
+#demo{background:#ffedcf;color:#8c440f;padding:4px 10px;border-radius:6px;font-weight:600;letter-spacing:0;font-size:12px}
+#top{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:20px}
+.viewer{background:#12201f;color:white;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.viewer .bar{padding:13px 18px;font-size:13px;color:#c5d8d3}
+.mono{font:13px Consolas,monospace;overflow-wrap:anywhere}
+#signal{color:#99f2c6;display:flex;align-items:center;gap:7px}
+#signal:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#signal.off{color:#ffbd7b}
+#surface{flex:1;position:relative;display:grid;place-items:center;min-height:260px;background:#0c1514}
+#stage{max-width:100%;position:relative;line-height:0}
+#photo{display:block;max-width:100%;height:auto;max-height:min(59vh,530px);width:auto}
+#overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#empty{position:absolute;max-width:90%;text-align:center;color:#e2eeea;padding:15px;background:#152320e6;border-radius:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:21px}
+#panel{display:flex;flex-direction:column}
+#choose{flex:1;width:100%}
+#meta{margin-top:8px;color:var(--muted);overflow-wrap:anywhere}
+#dial{width:177px;aspect-ratio:1;border-radius:100%;margin:16px auto 12px;display:grid;place-items:center;background:conic-gradient(var(--green) var(--pct),#e3ede8 0)}
+#dial>div{background:white;width:calc(100% - 13px);aspect-ratio:1;border-radius:100%;display:grid;place-content:center;text-align:center}
+#degrees{font-size:50px;font-weight:680;letter-spacing:-2px;line-height:1.22;font-variant-numeric:tabular-nums}
+#status{font-size:13px;color:var(--green);font-weight:660}
+#tip{text-align:center;min-height:49px;font-size:14px;margin-bottom:14px}
+#buttons{margin-top:auto;display:grid;gap:9px}
+#buttons button{width:100%}
+#mainAction{padding:13px;font-size:16px}
+#count{font-weight:650}
+#msg{color:var(--green);font-size:13px;margin-top:13px;min-height:20px;text-align:center}
+#msg.error{color:#a4401a}
+section.panel{margin-top:20px}
+h2{font-size:18px;margin:0 0 4px}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin-top:17px}
+.slot{font:14px Consolas,monospace;padding:12px 0;border-radius:7px;background:#f5f7f6;border-color:#e0e7e4;color:#70817b;position:relative}
+.slot:disabled{opacity:1}
+.slot.pending{color:#88531b;border-color:#f3d6a5;background:#fff4df}
+.slot.done{color:var(--green);border-color:#b6dfcb;background:var(--mint)}
+.slot.here{background:#19483e;color:white;border-color:#19483e}
+.slot.current{outline:2px solid #e47e32;outline-offset:1px}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:15px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:#19483e;margin-right:5px}
+.legend span:nth-child(2):before{background:#e9b568}
+.legend span:nth-child(3):before{background:#67bb96}
+dialog{max-width:min(410px,94vw);border:0;border-radius:18px;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#071c1a90}
+dialog label{display:grid;gap:5px;margin:14px 0}
+dialog input,dialog select{width:100%}
+dialog .row{justify-content:flex-end;margin-top:22px}
+#dataset{margin:12px 2px;overflow-wrap:anywhere}
+@media(max-width:880px){#top{grid-template-columns:1fr 282px;gap:13px}main{padding:16px}.panel{padding:15px}#dial{width:136px}#degrees{font-size:39px}#grid{grid-template-columns:repeat(9,1fr)}}
+@media(max-width:700px){#top{grid-template-columns:1fr}.row{gap:7px}header .row{width:100%}header button{flex:1}#grid{grid-template-columns:repeat(6,1fr)}#dial{width:122px;margin:10px auto}#tip{min-height:initial}#photo{max-height:43vh}#surface{min-height:180px}#panel{padding:14px}#msg{margin-top:6px}#source{font-size:11px}}
+</style>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006c56"/><path d="M18 6 29 12v12l-11 6-11-6V12ZM7 12l11 6 11-6M18 18v12" stroke="#c9ffe6" stroke-width="2" stroke-linejoin="round"/></svg>Cube Studio <span id="demo" hidden>模拟画面</span></div>
+ <div class="row"><button id="raw">下载原图</button><button id="export" class="primary">导出 YOLO 数据集</button></div>
+</header>
+<div id="top">
+ <div class="viewer">
+   <div class="bar"><span id="signal" class="off">连接相机中</span><span id="size" class="mono"></span></div>
+   <div id="surface">
+    <div id="stage"><img id="photo" alt="" draggable="false"><canvas id="overlay" hidden></canvas></div>
+    <div id="empty">等待彩色帧</div>
+   </div>
+   <div class="bar"><span id="source" class="mono"></span><span id="mode">实时预览</span></div>
+ </div>
+ <aside class="panel" id="panel">
+   <div class="row"><select aria-label="采集组" id="choose"></select><button id="new">＋ 新建组</button></div>
+   <div id="meta" class="sub"></div>
+   <div id="dial"><div><span id="status">下一张</span><strong id="degrees">0°</strong><span id="count"></span></div></div>
+   <div id="tip"></div>
+   <div id="buttons">
+    <button id="mainAction" class="primary" disabled>拍照　Space</button>
+    <button id="review">标注下一张</button>
+    <div class="row" id="tools" hidden><button id="negative">空背景</button><button id="retake">重拍</button></div>
+    <button id="back" hidden>返回采集</button>
+   </div>
+   <div role="status" aria-live="polite" id="msg"></div>
+ </aside>
+</div>
+<section class="panel">
+ <div class="bar"><div><h2>角度记录</h2><small id="stats"></small></div>
+ <div class="legend"><span>下一张</span><span>待标注</span><span>已标注</span></div></div>
+ <div id="grid"></div>
+</section>
+<div id="dataset" class="sub"></div>
+<dialog id="modal"><form id="create">
+ <h2>新建采集组</h2>
+ <div class="sub">每次更换背景、距离或光线时新建一组。验证组请用独立场景，避免相邻角度混入训练组。</div>
+ <label>组名<input id="groupName" required maxlength="48" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,47}" placeholder="dark_near_01"></label>
+ <label>整组用途<select id="split"><option value="train">训练集 train</option><option value="val">验证集 val</option></select></label>
+ <label>每次手动旋转<select id="step"><option value="10">10°　36 张</option><option value="15">15°　24 张</option><option value="30">30°　12 张</option><option value="5">5°　72 张</option><option value="90">90°　4 张</option></select></label>
+ <div class="row"><button id="cancel" type="button">取消</button><button class="primary">开始新组</button></div>
+</form></dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const img=$('photo'), canvas=$('overlay'), ctx=canvas.getContext('2d');
+let state, activeAngle=null, view='live', busy=false, ready=false, lastFrame=0;
+let box=null, start=null, ticket=0, frameURL=null, cooldown=0;
+const session=()=>state.sessions[state.active];
+const shots=()=>session().shots;
+const angles=()=>Array.from({length:360/session().step},(_,i)=>i*session().step);
+const next=()=>angles().find(a=>!shots()[a]);
+const pending=()=>angles().filter(a=>shots()[a]?.label===null);
+const say=(s='',err=false)=>{$('msg').textContent=s;$('msg').className=err?'error':''};
+function totals(){
+ const all=Object.values(state.sessions), list=all.flatMap(g=>Object.values(g.shots));
+ const pos=split=>all.some(g=>g.split===split&&Object.values(g.shots).some(s=>s.label?.length));
+ return {all:list.length,waiting:list.filter(s=>s.label===null).length,train:pos('train'),val:pos('val')};
+}
+async function json(url,opts){
+ const r=await fetch(url,opts), data=await r.json();
+ if(!r.ok)throw Error(data.error);
+ return data;
+}
+function updateButton(){
+ $('mainAction').disabled=busy||!ready||(view==='review'?!box?.length:state.offline||
+    performance.now()<cooldown||performance.now()-lastFrame>1300||(view==='live'&&next()===undefined));
+ for(const id of ['choose','new','negative','retake','back','review']) $(id).disabled=busy;
+ if(!ready)$('negative').disabled=true;
+}
+function render(){
+ const g=session(), n=next(), a=angles(), done=Object.keys(shots()).length;
+ const review=view==='review', live=view==='live', angle=live?n:activeAngle;
+ $('choose').replaceChildren(...Object.entries(state.sessions).map(([k,s])=>{
+  const left=Object.values(s.shots).filter(p=>p.label===null).length;
+  return new Option(k+(left?' · 待标 '+left:''),k,false,k===state.active);
+ }));
+ $('demo').hidden=!state.schema.demo;
+ $('meta').textContent=(g.split==='val'?'验证集':'训练集')+'  /  '+g.step+'° 步长  /  '+state.schema.target+'  #'+state.schema.classes.indexOf(state.schema.target);
+ $('dial').style.setProperty('--pct',100*done/a.length+'%');
+ $('status').textContent=review?'标注照片':live?(n===undefined?'拍摄完成':'下一张'):'重拍角度';
+ $('degrees').textContent=angle===undefined?'✓':angle+'°';
+ $('count').textContent=done+' / '+a.length;
+ $('mode').textContent=review?'已保存的原图':'实时预览';
+ $('tip').textContent=review?'拖动画框，只框住一个黑色方块。可重画。':
+    !live?'将方块转回指定角度，拍摄后需重新标注。':
+    n===undefined?'本组已拍完。完成标注后可更换背景。':n===0?'将方块放在起始位置，手离开画面后拍照。':
+    '手动旋转 '+g.step+'°，对准 '+n+'° 后拍照。';
+ $('mainAction').textContent=review?'保存框并继续　Enter':live?(n===undefined?'本组已拍完':'拍照　Space'):'确认重拍　Space';
+ $('review').hidden=!live||!pending().length;
+ $('back').hidden=live; $('tools').hidden=!review; canvas.hidden=!review;
+ $('stats').textContent='已拍 '+done+' 张，待标注 '+pending().length+' 张。点击已拍角度可查看、标注或重拍。';
+ if(state.offline){
+  $('new').hidden=$('retake').hidden=true;
+  $('back').textContent='返回角度记录';
+  $('mainAction').hidden=!review;
+  $('stats').textContent='已拍 '+done+' 张，待标注 '+pending().length+' 张。点击已拍角度可查看或修改标注。';
+  if(!review){
+   const left=pending().length;
+   $('status').textContent='本组待标注';$('degrees').textContent=left;
+   $('count').textContent='共 '+done+' 张';
+   $('tip').textContent=left?'选择“标注下一张”或下方的角度。':'本组无待标照片，可切换采集组。';
+   $('mode').textContent='原图标注';$('signal').textContent='离线模式';
+   $('source').textContent=state.active;$('size').textContent='';
+   $('empty').textContent=left?'请选择要标注的照片':'请选择采集组或已拍角度';
+  }
+ }
+ $('grid').replaceChildren(...a.map(deg=>{
+  const b=document.createElement('button'),s=shots()[deg];
+  b.textContent=deg+'°'; b.disabled=!s||busy;
+  b.className='slot '+(s?(s.label===null?'pending':'done'):deg===n?'here':'')+(deg===activeAngle?' current':'');
+  b.title=!s?'未拍':s.label===null?'待标注':s.label.length?'已画框':'空背景';
+  b.onclick=()=>inspect(deg); return b;
+ }));
+ const t=totals();
+ $('dataset').textContent='全部 '+Object.keys(state.sessions).length+' 组 / '+t.all+' 张原图 / '+t.waiting+' 张待标注。导出 YOLO 需要训练组和验证组各有带框样本。';
+ updateButton();
+}
+async function preview(){
+ try{
+  if(view!=='review'&&!document.hidden){
+   const key=ticket;
+   const res=await fetch('/frame',{signal:AbortSignal.timeout(2500)});
+   if(!res.ok)throw Error((await res.json()).error);
+   const blob=await res.blob();
+   if(key!==ticket)return;
+   const old=frameURL;
+   frameURL=URL.createObjectURL(blob);img.src=frameURL;
+   if(old)URL.revokeObjectURL(old);
+   $('source').textContent=res.headers.get('X-Source');
+   $('size').textContent=res.headers.get('X-Size');
+   $('signal').textContent='实时画面';$('signal').className='';
+   $('empty').hidden=true;ready=true;lastFrame=performance.now();
+  }
+ }catch(e){
+  if(view!=='review'){
+   ready=false;$('empty').textContent=e.message;$('empty').hidden=false;
+   $('signal').className='off';$('signal').textContent='等待相机';
+  }
+ }finally{if(state)updateButton();setTimeout(preview,ready?170:550)}
+}
+function live(retake=false){
+ ++ticket;start=null;box=null;ready=false;view=retake?'retake':'live';
+ if(!retake)activeAngle=null;
+ img.removeAttribute('src');$('empty').textContent='等待彩色帧';$('empty').hidden=false;
+ $('signal').textContent='连接相机中';$('signal').className='off';render();
+}
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(!box?.length)return;
+ const [x,y,r,b]=box,w=canvas.width,h=canvas.height;
+ ctx.lineWidth=Math.max(2,w/300);ctx.strokeStyle='#14f2ac';ctx.fillStyle='#14f2ac22';
+ ctx.fillRect(w*x,h*y,w*(r-x),h*(b-y));ctx.strokeRect(w*x,h*y,w*(r-x),h*(b-y));
+}
+async function inspect(angle){
+ if(busy)return;
+ const key=++ticket, shot=shots()[angle];view='review';activeAngle=angle;ready=false;
+ start=null;box=shot.label;render();say();
+ $('source').textContent=shot.source;$('size').textContent=shot.width+' x '+shot.height;
+ $('signal').textContent=state.active+' / '+angle+'°';$('signal').className='';
+ $('empty').hidden=false;$('empty').textContent='加载原图';
+ canvas.width=shot.width;canvas.height=shot.height;
+ img.src='/image/'+state.active+'/'+angle+'?v='+state.version;
+ try{await img.decode()}catch(e){if(key===ticket)say('无法加载原图，请刷新。',true);return}
+ if(key!==ticket)return;
+ ready=true;$('empty').hidden=true;draw();updateButton();
+ if(box&&box.length===0)say('已标为空背景');
+}
+function point(e){
+ const r=canvas.getBoundingClientRect(),clamp=v=>Math.max(0,Math.min(1,v));
+ return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)];
+}
+canvas.onpointerdown=e=>{
+ if(!ready||busy||view!=='review'||e.button!==0)return;
+ canvas.setPointerCapture(e.pointerId);start=point(e);box=null;draw();say();updateButton();
+};
+canvas.onpointermove=e=>{
+ if(!start||!canvas.hasPointerCapture(e.pointerId))return;
+ const [x,y]=point(e),[a,b]=start;
+ box=[Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)];draw();
+};
+canvas.onpointerup=e=>{if(start){canvas.onpointermove(e);start=null;updateButton()}};
+canvas.onpointercancel=()=>{start=null;box=null;draw();updateButton()};
+async function change(req){
+ if(busy)return false;
+ busy=true;render();say(req.action==='capture'||req.action==='retake'?'等待新画面…':'保存中…');
+ try{
+  state=await json('/change',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...req,version:state.version})});
+  say();return true;
+ }catch(e){
+  try{const fresh=await json('/state');if(fresh.version!==state.version){state=fresh;live()}}catch(_){}
+  say(e.message,true);return false;
+ }finally{busy=false;render()}
+}
+async function annotate(value){
+ if(!ready||view!=='review'||busy||start)return;
+ if(await change({action:'label',angle:activeAngle,box:value})){
+  if(pending().length)inspect(pending()[0]);else{live();say('本组标注完成')}
+ }
+}
+async function shoot(){
+ if(busy||!ready||$('mainAction').disabled)return;
+ if(view==='review')return annotate(box);
+ const deg=view==='retake'?activeAngle:next();
+ if(await change({action:view==='retake'?'retake':'capture',angle:deg})){
+  cooldown=performance.now()+550;
+  if(view==='retake')inspect(deg);else render();
+  say('已保存 '+deg+'° 原图');
+ }
+}
+$('mainAction').onclick=shoot;
+$('review').onclick=()=>inspect(pending()[0]);
+$('back').onclick=()=>{live();say()};
+$('retake').onclick=()=>{live(true);say('重拍保留旧文件，导出使用新图')};
+$('negative').onclick=()=>{if(confirm('确认画面中没有需要标注的目标？将保存空标签。'))annotate([])};
+$('choose').onchange=async e=>{if(await change({action:'select',name:e.target.value}))live()};
+$('new').onclick=()=>{$('groupName').value='';$('modal').showModal();$('groupName').focus()};
+$('cancel').onclick=()=>$('modal').close();
+$('create').onsubmit=async e=>{
+ e.preventDefault();$('modal').close();
+ if(await change({action:'new',name:$('groupName').value,split:$('split').value,step:Number($('step').value)}))live();
+};
+$('raw').onclick=()=>{if(totals().all)location.href='/raw.zip';else say('请先拍一张照片',true)};
+$('export').onclick=()=>{
+ const t=totals();
+ if(t.waiting)return say('还有 '+t.waiting+' 张照片需要标注',true);
+ if(!t.train||!t.val)return say('训练组和验证组各需至少一张有框照片',true);
+ location.href='/yolo.zip';
+};
+document.addEventListener('keydown',e=>{
+ if($('modal').open||e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if((e.code==='Space'&&view!=='review')||(e.key==='Enter'&&view==='review')){
+  e.preventDefault();if(!e.repeat&&!start)shoot();
+ }else if(e.key==='Escape'&&!busy){live();say()}
+});
+json('/state').then(s=>{
+ state=s;render();
+ if(!s.offline)preview();
+ else if(pending().length)inspect(pending()[0]);
+}).catch(e=>say(e.message,true));
+</script>
+</html>
