@@ -1,0 +1,349 @@
+{
+  "started_on_jetson": "2026-12-16 15:33:58 -0500",
+  "checkpoint_sha256": "44decbb71a5ef0ff9b421cfb14c7ec2592b313d7cbc923ec459f79e36b98cfe8",
+  "gpu": "Orin",
+  "camera": [
+    "Intel(R) RealSense(TM) Depth Camera 435"
+  ],
+  "topic": "/camera/camera/color/image_raw",
+  "image_size_wh": [
+    640,
+    480
+  ],
+  "image_sha256": {
+    "camera.jpg": "d1ccfab32f0efcc977a88983c06d25876e88635a0c934c4085e7247a0e03a874",
+    "prediction.jpg": "9d09b18d8398ab42414e473ab62161a168b417b3b5c23801d263ca382d606115"
+  },
+  "scene_left_to_right": [
+    "blue",
+    "yellow",
+    "black",
+    "red"
+  ],
+  "preexisting_nodes": [
+    "camera",
+    "dice_detector",
+    "camera",
+    "observe_dice_37118"
+  ],
+  "direct": {
+    "imgsz": 512,
+    "confidence_threshold": 0.25,
+    "nms_iou": 0.6,
+    "planned_samples": 24,
+    "samples": [
+      {
+        "sample": 1,
+        "elapsed_since_first_received_s": 12.719,
+        "ros_stamp_ns": "1797453256121751221",
+        "boxes": [
+          {
+            "class_id": 2,
+            "color": "yellow_dice",
+            "confidence": 0.9553,
+            "xyxy_pixels": [
+              252.7,
+              243.8,
+              324.9,
+              297.3
+            ]
+          },
+          {
+            "class_id": 1,
+            "color": "red_dice",
+            "confidence": 0.9253,
+            "xyxy_pixels": [
+              518.3,
+              231.3,
+              590.9,
+              283.4
+            ]
+          },
+          {
+            "class_id": 3,
+            "color": "black_dice",
+            "confidence": 0.7471,
+            "xyxy_pixels": [
+              386.9,
+              240.6,
+              428.9,
+              279.8
+            ]
+          },
+          {
+            "class_id": 0,
+            "color": "blue_dice",
+            "confidence": 0.6999,
+            "xyxy_pixels": [
+              111.6,
+              253.6,
+              165.5,
+              298.5
+            ]
+          }
+        ]
+      },
+      {
+        "sample": 2,
+        "elapsed_since_first_received_s": 12.952,
+        "ros_stamp_ns": "1797453256321562256",
+        "boxes": [
+          {
+            "class_id": 2,
+            "color": "yellow_dice",
+            "confidence": 0.9545,
+            "xyxy_pixels": [
+              252.9,
+              244.0,
+              324.7,
+              297.2
+            ]
+          },
+          {
+            "class_id": 1,
+            "color": "red_dice",
+            "confidence": 0.9285,
+            "xyxy_pixels": [
+              518.3,
+              231.1,
+              591.0,
+              283.4
+            ]
+          },
+          {
+            "class_id": 3,
+            "color": "black_dice",
+            "confidence": 0.7932,
+            "xyxy_pixels": [
+              386.9,
+              240.5,
+              428.8,
+              279.8
+            ]
+          },
+          {
+            "class_id": 0,
+            "color": "blue_dice",
+            "confidence": 0.7171,
+            "xyxy_pixels": [
+              111.7,
+              253.0,
+              165.9,
+              298.9
+            ]
+          }
+        ]
+      },
+      {
+        "sample": 3,
+        "elapsed_since_first_received_s": 15.033,
+        "ros_stamp_ns": "1797453258600127441",
+        "boxes": [
+          {
+            "class_id": 3,
+            "color": "black_dice",
+            "confidence": 0.9141,
+            "xyxy_pixels": [
+              387.0,
+              239.9,
+              429.2,
+              280.3
+            ]
+          },
+          {
+            "class_id": 2,
+            "color": "yellow_dice",
+            "confidence": 0.8974,
+            "xyxy_pixels": [
+              252.4,
+              243.6,
+              325.3,
+              297.3
+            ]
+          },
+          {
+            "class_id": 1,
+            "color": "red_dice",
+            "confidence": 0.8962,
+            "xyxy_pixels": [
+              518.9,
+              231.4,
+              590.4,
+              283.0
+            ]
+          },
+          {
+            "class_id": 3,
+            "color": "black_dice",
+            "confidence": 0.8178,
+            "xyxy_pixels": [
+              110.8,
+              251.5,
+              165.6,
+              298.9
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isolated_ros_check": {
+    "confidence_threshold": 0.25,
+    "details": {
+      "event": "ros_check",
+      "messages": 4,
+      "annotated": false,
+      "exit": null,
+      "publishers": [
+        "/dice_check_37118/detections",
+        "/dice_check_37118/detections_json",
+        "/dice_check_37118/image_annotated"
+      ]
+    },
+    "messages": [
+      {
+        "status": "stale",
+        "backend": "yolo",
+        "target_color": "",
+        "frame_id": "",
+        "stamp": null,
+        "detections": []
+      },
+      {
+        "status": "stale",
+        "backend": "yolo",
+        "target_color": "",
+        "frame_id": "",
+        "stamp": null,
+        "detections": []
+      },
+      {
+        "status": "ok",
+        "backend": "yolo",
+        "target_color": "",
+        "frame_id": "camera_color_optical_frame",
+        "stamp": {
+          "sec": 1797453268,
+          "nanosec": 840020752
+        },
+        "detections": [
+          {
+            "color": "yellow",
+            "bbox": [
+              253,
+              242,
+              327,
+              299
+            ],
+            "center": [
+              290,
+              270
+            ],
+            "size": 74,
+            "confidence": 0.8836009502410889,
+            "edge_clipped": false,
+            "pip_count": null,
+            "pip_verified": false,
+            "model_verified": true,
+            "visible": true,
+            "track_id": 1,
+            "stable": false,
+            "eligible": false,
+            "is_target": false,
+            "usable_for_alignment": false
+          },
+          {
+            "color": "red",
+            "bbox": [
+              517,
+              232,
+              591,
+              283
+            ],
+            "center": [
+              554,
+              257
+            ],
+            "size": 74,
+            "confidence": 0.880881667137146,
+            "edge_clipped": false,
+            "pip_count": null,
+            "pip_verified": false,
+            "model_verified": true,
+            "visible": true,
+            "track_id": 2,
+            "stable": false,
+            "eligible": false,
+            "is_target": false,
+            "usable_for_alignment": false
+          },
+          {
+            "color": "black",
+            "bbox": [
+              111,
+              251,
+              167,
+              299
+            ],
+            "center": [
+              139,
+              275
+            ],
+            "size": 56,
+            "confidence": 0.84592205286026,
+            "edge_clipped": false,
+            "pip_count": null,
+            "pip_verified": false,
+            "model_verified": true,
+            "visible": true,
+            "track_id": 3,
+            "stable": false,
+            "eligible": false,
+            "is_target": false,
+            "usable_for_alignment": false
+          },
+          {
+            "color": "black",
+            "bbox": [
+              386,
+              240,
+              430,
+              281
+            ],
+            "center": [
+              408,
+              260
+            ],
+            "size": 44,
+            "confidence": 0.7550370693206787,
+            "edge_clipped": false,
+            "pip_count": null,
+            "pip_verified": false,
+            "model_verified": true,
+            "visible": true,
+            "track_id": 4,
+            "stable": false,
+            "eligible": false,
+            "is_target": false,
+            "usable_for_alignment": false
+          }
+        ]
+      },
+      {
+        "status": "stale",
+        "backend": "yolo",
+        "target_color": "",
+        "frame_id": "",
+        "stamp": null,
+        "detections": []
+      }
+    ],
+    "log_tail": "[INFO] [1797453265.161788253] [live_dice_37118]: YOLO dice perception started. No drive commands published.\nNvMapMemAllocInternalTagged: 1075072515 error 12\nNvMapMemHandleAlloc: error 0\nNvMapMemAllocInternalTagged: 1075072515 error 12\nNvMapMemHandleAlloc: error 0\n"
+  },
+  "cleanup": {
+    "event": "end",
+    "frames": 35,
+    "started_camera": false
+  },
+  "follow_up": "Cancelled while awaiting login. No data from the original detector."
+}

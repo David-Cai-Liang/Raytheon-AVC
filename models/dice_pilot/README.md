@@ -1,5 +1,8 @@
 # Four-color dice detector
 
+**[Live camera check and next steps · 2026-12-16](live-check-2026-12-16/README.md)**
+The pilot also labeled a blue die as black during a live test. Check the recorded examples before using it for tracking.
+
 This YOLO11n checkpoint was fine-tuned on the RoboRacer Jetson Orin Nano. Use **class 3** for the black die. The class order follows the vehicle's `dice_yolo_training_kit`.
 
 | ID | Class | Matched / labeled | Extra detections |
