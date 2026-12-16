@@ -1,0 +1,26 @@
+[2.329s] Invoking command in '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/build --no-deps symlink_data
+[3.011s] running develop
+[3.442s] running egg_info
+[3.478s] creating cubepursuit2.egg-info
+[3.478s] writing cubepursuit2.egg-info/PKG-INFO
+[3.480s] writing dependency_links to cubepursuit2.egg-info/dependency_links.txt
+[3.480s] writing entry points to cubepursuit2.egg-info/entry_points.txt
+[3.480s] writing requirements to cubepursuit2.egg-info/requires.txt
+[3.480s] writing top-level names to cubepursuit2.egg-info/top_level.txt
+[3.481s] writing manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+[3.552s] reading manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+[3.554s] writing manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+[3.690s] running build_ext
+[3.690s] Creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2.egg-link (link to .)
+[3.692s] Installing dice_detector script to /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/cubepursuit2
+[3.693s] 
+[3.693s] Installed /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2
+[3.693s] running symlink_data
+[3.694s] creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/ament_index/resource_index/packages
+[3.694s] symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/resource/cubepursuit2 -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/ament_index/resource_index/packages
+[3.694s] symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/package.xml -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2
+[3.695s] creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/config
+[3.695s] symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/config/dice_detector.yaml -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/config
+[3.695s] creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/launch
+[3.695s] symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/launch/dice_detector.launch.py -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/launch
+[3.796s] Invoked command in '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/build --no-deps symlink_data

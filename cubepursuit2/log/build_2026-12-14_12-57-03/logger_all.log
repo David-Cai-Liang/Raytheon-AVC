@@ -1,0 +1,94 @@
+[0.214s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install', '--packages-select', 'cubepursuit2']
+[0.215s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=['cubepursuit2'], packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0xffff929bfd00>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff929bf7f0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff929bf7f0>>)
+[0.295s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.296s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.296s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.296s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.296s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.296s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.296s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/f1tenth/f1tenth_ws/src/cubepursuit2'
+[0.296s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.297s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.329s] DEBUG:colcon.colcon_core.package_identification:Package '.' with type 'ros.ament_python' and name 'cubepursuit2'
+[0.330s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.330s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.330s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.330s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.330s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.372s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.372s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.377s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 17 installed packages in /home/f1tenth/f1tenth_ws/install
+[0.378s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 4 installed packages in /home/f1tenth/sim_ws/install
+[0.381s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 342 installed packages in /opt/ros/humble
+[0.383s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.466s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_args' from command line to 'None'
+[0.466s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_target' from command line to 'None'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_clean_cache' from command line to 'False'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_clean_first' from command line to 'False'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'cmake_force_configure' from command line to 'False'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'ament_cmake_args' from command line to 'None'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'catkin_cmake_args' from command line to 'None'
+[0.467s] Level 5:colcon.colcon_core.verb:set package 'cubepursuit2' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.467s] DEBUG:colcon.colcon_core.verb:Building package 'cubepursuit2' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2', 'merge_install': False, 'path': '/home/f1tenth/f1tenth_ws/src/cubepursuit2', 'symlink_install': True, 'test_result_base': None}
+[0.467s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.469s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.470s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/f1tenth/f1tenth_ws/src/cubepursuit2' with build type 'ament_python'
+[0.470s] Level 1:colcon.colcon_core.shell:create_environment_hook('cubepursuit2', 'ament_prefix_path')
+[0.474s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.475s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/ament_prefix_path.ps1'
+[0.476s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/ament_prefix_path.dsv'
+[0.477s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/ament_prefix_path.sh'
+[0.478s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.478s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.937s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/f1tenth/f1tenth_ws/src/cubepursuit2'
+[0.938s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.938s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.078s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: bdist_rpm, build_ext, install_headers, develop, sdist, editable_wheel, easy_install, bdist, build, alias, bdist_egg, bdist_dumb, dist_info, setopt, install, egg_info, install_data, saveopts, install_lib, build_py, symlink_data, bdist_wheel, install_scripts, install_egg_info, rotate, build_scripts, clean, check, build_clib
+[2.794s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --multi-version, --editable, --version, --local-snapshots-ok, --no-user-cfg, --build-directory, --always-copy, --optimize, --quiet, --verbose, --find-links, --upgrade, --script-dir, --record, --index-url, --allow-hosts, --site-dirs, --help, --zip-ok, --exclude-scripts, --uninstall, --install-dir, --always-unzip, --egg-path, --dry-run, --prefix, --user, --no-find-links, --no-deps
+[2.801s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/build --no-deps symlink_data
+[4.264s] Level 1:colcon.colcon_core.shell:create_environment_hook('cubepursuit2', 'pythonpath_develop')
+[4.266s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/share/cubepursuit2/hook/pythonpath_develop.ps1'
+[4.267s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/build --no-deps symlink_data
+[4.269s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/share/cubepursuit2/hook/pythonpath_develop.dsv'
+[4.271s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/share/cubepursuit2/hook/pythonpath_develop.sh'
+[4.281s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2' for CMake module files
+[4.283s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2' for CMake config files
+[4.285s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib'
+[4.286s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/bin'
+[4.286s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/pkgconfig/cubepursuit2.pc'
+[4.287s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages'
+[4.288s] Level 1:colcon.colcon_core.shell:create_environment_hook('cubepursuit2', 'pythonpath')
+[4.288s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/pythonpath.ps1'
+[4.291s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/pythonpath.dsv'
+[4.292s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/hook/pythonpath.sh'
+[4.294s] Level 1:colcon.colcon_core.environment:checking '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/bin'
+[4.295s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(cubepursuit2)
+[4.296s] INFO:colcon.colcon_core.shell:Creating package script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/package.ps1'
+[4.301s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/package.dsv'
+[4.303s] INFO:colcon.colcon_core.shell:Creating package script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/package.sh'
+[4.305s] INFO:colcon.colcon_core.shell:Creating package script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/package.bash'
+[4.308s] INFO:colcon.colcon_core.shell:Creating package script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/package.zsh'
+[4.310s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/colcon-core/packages/cubepursuit2)
+[4.312s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.313s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.313s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.314s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.315s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.315s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/local_setup.ps1'
+[4.319s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/_local_setup_util_ps1.py'
+[4.324s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/setup.ps1'
+[4.332s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/local_setup.sh'
+[4.334s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/_local_setup_util_sh.py'
+[4.336s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/setup.sh'
+[4.343s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/local_setup.bash'
+[4.344s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/setup.bash'
+[4.350s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/local_setup.zsh'
+[4.351s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/f1tenth/f1tenth_ws/src/cubepursuit2/install/setup.zsh'

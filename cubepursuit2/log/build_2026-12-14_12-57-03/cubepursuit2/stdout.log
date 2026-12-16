@@ -1,0 +1,24 @@
+running develop
+running egg_info
+creating cubepursuit2.egg-info
+writing cubepursuit2.egg-info/PKG-INFO
+writing dependency_links to cubepursuit2.egg-info/dependency_links.txt
+writing entry points to cubepursuit2.egg-info/entry_points.txt
+writing requirements to cubepursuit2.egg-info/requires.txt
+writing top-level names to cubepursuit2.egg-info/top_level.txt
+writing manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+reading manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+writing manifest file 'cubepursuit2.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2.egg-link (link to .)
+Installing dice_detector script to /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/lib/cubepursuit2
+
+Installed /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2
+running symlink_data
+creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/ament_index/resource_index/packages
+symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/resource/cubepursuit2 -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/ament_index/resource_index/packages
+symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/package.xml -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2
+creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/config
+symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/config/dice_detector.yaml -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/config
+creating /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/launch
+symbolically linking /home/f1tenth/f1tenth_ws/src/cubepursuit2/build/cubepursuit2/launch/dice_detector.launch.py -> /home/f1tenth/f1tenth_ws/src/cubepursuit2/install/cubepursuit2/share/cubepursuit2/launch
