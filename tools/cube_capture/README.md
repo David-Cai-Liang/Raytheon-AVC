@@ -2,7 +2,7 @@
 
 Collect RGB images with a parked RoboRacer and label **one black cube per image** for YOLO detection. The browser interface is in Chinese. The collector only subscribes to ROS image topics. It has no motor output, turntable control, angle sensor or training step.
 
-**快速开始**　在当前文件夹的 PowerShell 中运行 `.\Start-CubeCapture.cmd 用户名@小车IP`，按提示登录，打开 [采集页面](http://127.0.0.1:8765/)。每次手动转 10°，等手离开画面后按空格拍照。可以先下载原图，再用下文的 `--review` 在电脑上离线画框。白底只用来拍第一组，重点多拍实际漏检的深色场景。
+**快速开始**　在当前文件夹的 PowerShell 中运行 `.\Start-CubeCapture.cmd f1tenth@192.168.0.37`，按提示登录，打开 [采集页面](http://127.0.0.1:8765/)。每次手动转 10°，等手离开画面后按空格拍照。可以先下载原图，再用下文的 `--review` 在电脑上离线画框。白底只用来拍第一组，重点多拍实际漏检的深色场景。
 
 ## Connect the camera
 
