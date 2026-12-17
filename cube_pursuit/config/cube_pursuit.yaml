@@ -53,6 +53,30 @@ cube_pursuit:
     release_angle: 25.0         # deg
     park_clear_distance: 1.0    # m; parked and cube out of view: resume search only if lidar front is clear beyond this...
     park_gone_delay: 2.0        # ...for this many seconds (no lidar: stay parked)
+    # TUNING RULE: find the distance at which the camera stops seeing the cube (watch /cube_pursuit/debug while
+    # creeping up to it). Call that D_cam (metres from the CAMERA). Then keep both of these larger than D_cam + cam_x:
+    #   stop_distance + near_lost_margin  >  D_cam + cam_x      (cube vanishing that close = it is in front, park)
+    #   verify_distance                   >  D_cam + cam_x + 0.1 (the camera must be able to judge the blob there)
+    # Defaults work when D_cam is about 0.65 m or less.
     near_lost_margin: 0.4       # m beyond stop_distance; cube vanishing closer than this = it is directly in front
     near_lost_angle: 20.0       # deg, last bearing must be within this
     near_lost_delay: 0.25       # s without detection before the car assumes it is parked there
+
+    # --- lidar-guided scouting (replaces blind wandering while a cube is out of sight) ---
+    scout_enabled: true         # needs /scan and /odom; otherwise random search is used
+    odom_topic: /odom
+    lidar_x: 0.25               # m forward of the rear axle -- MEASURE
+    lidar_y: 0.0
+    scout_speed: 0.5
+    scout_lookahead: 0.8
+    scout_fov: 100.0            # deg
+    verify_distance: 1.0        # m from the rear axle: stop and let the camera check the blob
+    verify_angle: 30.0
+    verify_time: 1.5
+    verify_rej_frames: 3
+    visited_radius: 0.35
+    visited_ttl: 90.0
+    cand_max_range: 4.0
+    cand_min_points: 3
+    cand_step: 0.06
+    sweep_leg: 1.2             # m straight between full-circle sweeps when no blob is in view

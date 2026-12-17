@@ -5,6 +5,7 @@ Pipeline: color image -> YOLO -> best "cube" box -> 3D point (depth image, or
 pinhole size estimate if no depth) -> vehicle frame -> pure pursuit ->
 AckermannDriveStamped on /drive.
 """
+import dataclasses
 import math
 import random
 import time
@@ -14,6 +15,7 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, CameraInfo, LaserScan
+from nav_msgs.msg import Odometry
 from ackermann_msgs.msg import AckermannDriveStamped
 from geometry_msgs.msg import PointStamped
 from cv_bridge import CvBridge
@@ -23,6 +25,7 @@ from cube_pursuit.pure_pursuit import (
     pixel_to_optical, range_from_size,
 )
 from cube_pursuit.color import COLOR_NAMES, central_crop, classify, color_fraction
+from cube_pursuit.lidar_candidates import find_candidates
 
 
 class CubePursuit(Node):
@@ -82,6 +85,27 @@ class CubePursuit(Node):
         d('near_lost_margin', 0.4)       # m beyond stop_distance: losing the cube closer than this = it is right in front
         d('near_lost_angle', 20.0)       # deg: ...if its last bearing was within this
         d('near_lost_delay', 0.25)       # s without detection before assuming it is parked in front
+        # --- lidar-guided scouting: drive to cube-sized lidar blobs, check colour, next blob ---
+        d('scout_enabled', True)         # needs /scan and /odom; otherwise falls back to random search
+        d('odom_topic', '/odom')
+        d('lidar_x', 0.25)               # m, lidar position in the rear-axle frame -- MEASURE
+        d('lidar_y', 0.0)
+        d('scout_speed', 0.5)            # m/s
+        d('scout_lookahead', 0.8)        # m, shorter than the chase lookahead: turn to face the blob
+        d('scout_fov', 100.0)            # deg, only blobs within this bearing are targeted
+        d('verify_distance', 1.0)        # m (rear-axle frame): stop here and let the camera judge
+        d('verify_angle', 30.0)          # deg, blob must be this close to the camera axis to be checked
+        d('verify_time', 1.5)            # s to wait for a camera detection before giving up on a blob
+        d('verify_rej_frames', 3)        # frames showing a cube of the wrong colour -> next blob
+        d('visited_radius', 0.35)        # m, a checked blob is ignored within this radius
+        d('visited_ttl', 90.0)           # s before a checked blob may be checked again
+        d('scout_assoc', 0.3)            # m, max movement of a blob between scans to count as the same
+        d('scout_lost_time', 1.0)        # s a targeted blob may vanish before it is dropped
+        d('scout_max_reverses', 3)
+        d('cand_max_range', 4.0)         # m, farthest blob considered
+        d('cand_min_points', 3)
+        d('cand_step', 0.06)             # m, how far behind the blob its neighbours must be
+        d('sweep_leg', 1.2)              # m driven straight between full-circle sweeps (no blob in view)
 
         g = lambda n: self.get_parameter(n).value
         self.p = PursuitParams(
@@ -116,6 +140,21 @@ class CubePursuit(Node):
         self.near_margin = g('near_lost_margin')
         self.near_angle = math.radians(g('near_lost_angle'))
         self.near_delay = g('near_lost_delay')
+        self.scout_enabled = g('scout_enabled')
+        self.lidar_x, self.lidar_y = g('lidar_x'), g('lidar_y')
+        self.scout_speed = g('scout_speed')
+        self.sp = dataclasses.replace(self.p, lookahead_min=g('scout_lookahead'),
+                                      lookahead_max=g('scout_lookahead'))
+        self.scout_fov = math.radians(g('scout_fov'))
+        self.verify_distance = g('verify_distance')
+        self.verify_angle = math.radians(g('verify_angle'))
+        self.verify_time, self.verify_rej_frames = g('verify_time'), g('verify_rej_frames')
+        self.visited_radius, self.visited_ttl = g('visited_radius'), g('visited_ttl')
+        self.scout_assoc, self.scout_lost_time = g('scout_assoc'), g('scout_lost_time')
+        self.scout_max_reverses = g('scout_max_reverses')
+        self.cand_max_range, self.cand_min_points = g('cand_max_range'), g('cand_min_points')
+        self.cand_step = g('cand_step')
+        self.sweep_leg = g('sweep_leg')
 
         from ultralytics import YOLO  # imported late so the node fails with a clear error
         self.model = YOLO(g('model_path'))
@@ -132,6 +171,20 @@ class CubePursuit(Node):
         self.assumed = False             # parked because the cube vanished up close (a guess)
         self.last_dist = None            # range / bearing of the most recent detection
         self.last_bearing = 0.0
+        # scouting state
+        self.odom = None                 # (x, y, yaw) of the rear axle in the odom frame
+        self.odom_stamp = 0.0
+        self.cands = []                  # cube-sized lidar blobs, vehicle frame
+        self.cands_t = 0.0
+        self.scout_target = None         # (x, y, last_seen) in the odom frame
+        self.scout_phase = None          # APPROACH | VERIFY | REVERSE
+        self.scout_reverses = 0
+        self.scout_rev_until = 0.0
+        self.verify_t0 = 0.0
+        self.visited = []                # (x, y, time) of blobs already checked
+        self.rej_frames = 0              # consecutive frames with a cube of the wrong colour
+        self.sweep_phase = None          # TURN | LEG: systematic search when no blob is in view
+        self.sweep_dir, self.sweep_acc, self.sweep_prev, self.sweep_leg0 = 0, 0.0, 0.0, (0.0, 0.0)
         self.backing = False             # reversing from an obstacle
         self.searching = False
         self.search_started = None
@@ -156,6 +209,8 @@ class CubePursuit(Node):
                                      qos_profile_sensor_data)
         elif self.search_enabled:
             self.get_logger().warn('scan_topic is empty: searching WITHOUT obstacle avoidance')
+        if self.scout_enabled and g('odom_topic'):
+            self.create_subscription(Odometry, g('odom_topic'), self.on_odom, 10)
         self.drive_pub = self.create_publisher(AckermannDriveStamped, g('drive_topic'), 10)
         self.goal_pub = self.create_publisher(PointStamped, 'cube_pursuit/goal', 10)
         self.dbg_pub = self.create_publisher(Image, 'cube_pursuit/debug', 1)
@@ -174,6 +229,12 @@ class CubePursuit(Node):
             img *= self.depth_scale
         self.depth = img
 
+    def on_odom(self, msg):
+        q = msg.pose.pose.orientation
+        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+        self.odom = (msg.pose.pose.position.x, msg.pose.pose.position.y, yaw)
+        self.odom_stamp = time.monotonic()
+
     def on_scan(self, msg):
         r = np.asarray(msg.ranges, dtype=np.float32)
         ang = msg.angle_min + np.arange(r.size) * msg.angle_increment
@@ -187,6 +248,16 @@ class CubePursuit(Node):
 
         self.front_min, self.rear_min = cone_min(0.0), cone_min(math.pi)
         self.scan_stamp = time.monotonic()
+        if self.scout_enabled:
+            cs = find_candidates(msg.ranges, msg.angle_min, msg.angle_increment,
+                                 msg.range_min, msg.range_max, self.cube_size,
+                                 max_range=self.cand_max_range,
+                                 min_points=self.cand_min_points, step_min=self.cand_step)
+            for c in cs:                       # lidar frame -> rear-axle (vehicle) frame
+                c['vx'], c['vy'] = c['x'] + self.lidar_x, c['y'] + self.lidar_y
+                c['dist_v'] = math.hypot(c['vx'], c['vy'])
+                c['bearing_v'] = math.atan2(c['vy'], c['vx'])
+            self.cands, self.cands_t = cs, self.scan_stamp
 
     def on_image(self, msg):
         if self.K is None:
@@ -195,6 +266,8 @@ class CubePursuit(Node):
         res = self.model.predict(frame, conf=self.conf, imgsz=self.imgsz,
                                  device=self.device or None, verbose=False)[0]
         best = self.pick_best(res, frame)
+        if best is None and res.boxes is not None and len(res.boxes) > 0:
+            self.rej_frames += 1               # a cube-like box was seen but rejected (colour)
         self.get_logger().info(
             f'yolo boxes={0 if res.boxes is None else len(res.boxes)} '
             f'picked={best is not None} searching={self.searching}',
@@ -223,6 +296,9 @@ class CubePursuit(Node):
         self.search_started = None
         self.search_until = self.backup_until = 0.0
         self.backing = False
+        self.scout_target, self.scout_phase, self.scout_reverses = None, None, 0
+        self.rej_frames = 0
+        self.sweep_phase = None
         if abs(gy) > 0.02:
             self.last_side = 1 if gy > 0 else -1
         self.control(msg.header.stamp)
@@ -329,7 +405,8 @@ class CubePursuit(Node):
                 f'{math.hypot(*self.goal):.2f}m@{math.degrees(math.atan2(self.goal[1], self.goal[0])):.0f}deg')
         self.get_logger().info(
             f'status={state} since_last_detection={lost:.1f}s goal={goal} '
-            f'K={"ok" if self.K is not None else "MISSING"} scan_age={now - self.scan_stamp:.1f}s',
+            f'K={"ok" if self.K is not None else "MISSING"} scan_age={now - self.scan_stamp:.1f}s '
+            f'scout={self.scout_phase} blobs={len(self.cands)} visited={len(self.visited)}',
             throttle_duration_sec=1.0)
         if (not self.arrived and self.last_dist is not None and lost > self.near_delay
                 and self.last_dist <= self.p.stop_distance + self.near_margin
@@ -403,6 +480,9 @@ class CubePursuit(Node):
             else:
                 self.send(-self.search_speed, -self.search_dir * ms)
                 return
+        if self.scout_enabled and self.scout_step(now):
+            self.sweep_phase = None
+            return
         if self.front_min < self.obs_dist:
             if self.rear_min < self.obs_dist:  # boxed in: wait instead of flip-flopping
                 self.get_logger().warn('boxed in by obstacles, waiting', throttle_duration_sec=5.0)
@@ -415,6 +495,9 @@ class CubePursuit(Node):
             self.search_steer = random.uniform(0.6, 1.0) * ms
             self.send(-self.search_speed, -self.search_dir * ms)
             return
+        if self.scout_enabled and self.odom is not None and now - self.odom_stamp < 0.5:
+            self.sweep_step(now)                      # odometry available: systematic sweep
+            return
         if now >= self.search_until:                  # pick a new random arc
             if self.search_until == 0.0:              # first arc: toward where it was last seen
                 self.search_dir = self.last_side
@@ -423,6 +506,127 @@ class CubePursuit(Node):
             self.search_steer = random.uniform(0.6, 1.0) * ms
             self.search_until = now + random.uniform(self.turn_min, self.turn_max)
         self.send(self.search_speed, self.search_dir * self.search_steer)
+
+    # ---------------- lidar-guided scouting ----------------
+    def veh_to_odom(self, x, y):
+        ox, oy, yaw = self.odom
+        c, sn = math.cos(yaw), math.sin(yaw)
+        return ox + c * x - sn * y, oy + sn * x + c * y
+
+    def odom_to_veh(self, X, Y):
+        ox, oy, yaw = self.odom
+        c, sn = math.cos(yaw), math.sin(yaw)
+        dx, dy = X - ox, Y - oy
+        return c * dx + sn * dy, -sn * dx + c * dy
+
+    def mark_visited(self, now, why):
+        if self.scout_target is not None:
+            self.visited.append((self.scout_target[0], self.scout_target[1], now))
+            self.get_logger().info(f'scout: object rejected ({why}); {len(self.visited)} checked so far')
+        self.scout_target, self.scout_phase, self.scout_reverses = None, None, 0
+
+    def scout_step(self, now):
+        """Drive to the nearest unchecked cube-sized lidar blob, let the camera judge its
+        colour, then move on to the next blob. Returns True if it commanded the car; False
+        means 'nothing to scout' and the caller falls back to random search."""
+        if (self.odom is None or now - self.odom_stamp > 0.5 or now - self.cands_t > 0.5):
+            self.scout_target, self.scout_phase = None, None
+            return False
+        self.visited = [v for v in self.visited if now - v[2] < self.visited_ttl]
+
+        # keep tracking the current target: re-associate with the lidar blob nearest to where it should be
+        if self.scout_target is not None:
+            ex, ey = self.odom_to_veh(self.scout_target[0], self.scout_target[1])
+            near = [c for c in self.cands if math.hypot(c['vx'] - ex, c['vy'] - ey) < self.scout_assoc]
+            if near:
+                c = min(near, key=lambda k: math.hypot(k['vx'] - ex, k['vy'] - ey))
+                X, Y = self.veh_to_odom(c['vx'], c['vy'])
+                self.scout_target = (X, Y, now)
+            elif self.scout_phase == 'APPROACH' and now - self.scout_target[2] > self.scout_lost_time:
+                self.scout_target, self.scout_phase = None, None      # the blob vanished
+
+        # choose a new target: nearest unchecked blob, preferring ones straight ahead
+        if self.scout_target is None:
+            best, best_cost = None, 1e9
+            for c in self.cands:
+                if abs(c['bearing_v']) > self.scout_fov:
+                    continue
+                X, Y = self.veh_to_odom(c['vx'], c['vy'])
+                if any(math.hypot(X - vx, Y - vy) < self.visited_radius for vx, vy, _ in self.visited):
+                    continue
+                cost = c['dist_v'] + 0.8 * abs(c['bearing_v'])
+                if cost < best_cost:
+                    best, best_cost = (X, Y, now), cost
+            if best is None:
+                self.scout_phase = None
+                return False
+            self.scout_target, self.scout_phase, self.scout_reverses = best, 'APPROACH', 0
+            self.get_logger().info('scout: new target, driving to it')
+
+        gx, gy = self.odom_to_veh(self.scout_target[0], self.scout_target[1])
+        dist = math.hypot(gx, gy)
+        cam_bearing = math.atan2(gy - self.cam_y, gx - self.cam_x)
+        lidar_range = math.hypot(gx - self.lidar_x, gy - self.lidar_y)
+        ms = self.p.max_steer
+
+        if self.scout_phase == 'VERIFY':               # stand still, let YOLO + the colour filter decide
+            self.send(0.0, 0.0)
+            if self.rej_frames >= self.verify_rej_frames:
+                self.mark_visited(now, 'cube-like but wrong colour')
+            elif now - self.verify_t0 > self.verify_time:
+                self.mark_visited(now, 'camera sees no cube there')
+            return True
+
+        if self.scout_phase == 'REVERSE':              # back off and re-aim so the camera can see it
+            if self.rear_min < self.obs_dist:
+                self.mark_visited(now, 'cannot reverse')
+                self.send(0.0, 0.0)
+                return True
+            if now < self.scout_rev_until:
+                self.send(-self.scout_speed, -(1 if cam_bearing > 0 else -1) * ms)
+                return True
+            self.scout_phase = 'APPROACH'
+
+        # APPROACH
+        if self.front_min < self.obs_dist and self.front_min < lidar_range - 0.15:
+            return False                               # something else is in the way: generic obstacle logic
+        if dist > self.verify_distance:
+            steer, _ = pure_pursuit_steer(gx, gy, self.sp, self.scout_speed)
+            self.send(self.scout_speed, steer)
+            return True
+        if abs(cam_bearing) > self.verify_angle:       # close enough, but the camera is not facing it
+            self.scout_reverses += 1
+            if self.scout_reverses > self.scout_max_reverses:
+                self.mark_visited(now, 'could not turn to face it')
+                self.send(0.0, 0.0)
+                return True
+            self.scout_phase, self.scout_rev_until = 'REVERSE', now + 1.0
+            self.send(-self.scout_speed, -(1 if cam_bearing > 0 else -1) * ms)
+            return True
+        self.scout_phase, self.verify_t0, self.rej_frames = 'VERIFY', now, 0
+        self.send(0.0, 0.0)
+        return True
+
+    def sweep_step(self, now):
+        """No blob to scout: turn one full circle (so lidar and camera see every direction), drive
+        a short straight leg, then circle the other way. Covers the room far better than random arcs."""
+        yaw, ms = self.odom[2], self.p.max_steer
+        if self.sweep_phase is None:
+            self.sweep_phase, self.sweep_acc, self.sweep_prev = 'TURN', 0.0, yaw
+            self.sweep_dir = self.sweep_dir or self.last_side
+        d = math.atan2(math.sin(yaw - self.sweep_prev), math.cos(yaw - self.sweep_prev))
+        self.sweep_prev = yaw
+        if self.sweep_phase == 'TURN':
+            self.sweep_acc += d * self.sweep_dir       # progress in the turn direction
+            if self.sweep_acc < 2.0 * math.pi * 0.97:
+                self.send(self.search_speed, 0.9 * ms * self.sweep_dir)
+                return
+            self.sweep_phase, self.sweep_leg0 = 'LEG', (self.odom[0], self.odom[1])
+        if math.hypot(self.odom[0] - self.sweep_leg0[0], self.odom[1] - self.sweep_leg0[1]) >= self.sweep_leg:
+            self.sweep_phase, self.sweep_acc, self.sweep_dir = 'TURN', 0.0, -self.sweep_dir
+            self.send(self.search_speed, 0.9 * ms * self.sweep_dir)
+        else:
+            self.send(self.search_speed, 0.0)
 
     def debug(self, frame, box, conf, header):
         import cv2
