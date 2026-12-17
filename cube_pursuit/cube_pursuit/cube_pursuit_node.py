@@ -6,13 +6,14 @@ pinhole size estimate if no depth) -> vehicle frame -> pure pursuit ->
 AckermannDriveStamped on /drive.
 """
 import math
+import random
 import time
 
 import numpy as np
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import Image, CameraInfo
+from sensor_msgs.msg import Image, CameraInfo, LaserScan
 from ackermann_msgs.msg import AckermannDriveStamped
 from geometry_msgs.msg import PointStamped
 from cv_bridge import CvBridge
@@ -60,6 +61,17 @@ class CubePursuit(Node):
         d('curve_slowdown', 0.6)
         d('lost_timeout', 0.5)           # s without detection -> stop
         d('smoothing', 0.5)              # EMA weight on newest target (1 = none)
+        # --- random search when the cube is lost ---
+        d('search_enabled', True)
+        d('search_delay', 1.5)           # s without detection before searching starts
+        d('search_speed', 0.4)           # m/s while searching
+        d('search_timeout', 60.0)        # s of searching before giving up (0 = never)
+        d('search_turn_min', 2.0)        # s, each random arc lasts between these
+        d('search_turn_max', 4.0)
+        d('scan_topic', '/scan')         # LaserScan for obstacle avoidance; '' = search blind
+        d('obstacle_distance', 0.6)      # m, back up when something is closer than this
+        d('obstacle_half_fov', 35.0)     # deg, half-width of the front/rear check cone
+        d('backup_time', 1.0)            # s of reversing after an obstacle
 
         g = lambda n: self.get_parameter(n).value
         self.p = PursuitParams(
@@ -79,6 +91,13 @@ class CubePursuit(Node):
         if bad:
             raise ValueError(f'unknown target_color {bad}; choose from {COLOR_NAMES}')
         self.color_min, self.color_crop = g('color_min_fraction'), g('color_crop')
+        self.search_enabled = g('search_enabled')
+        self.search_delay, self.search_speed = g('search_delay'), g('search_speed')
+        self.search_timeout = g('search_timeout')
+        self.turn_min, self.turn_max = g('search_turn_min'), g('search_turn_max')
+        self.obs_dist, self.obs_fov = g('obstacle_distance'), g('obstacle_half_fov')
+        self.backup_time = g('backup_time')
+        self.use_scan = bool(g('scan_topic'))
 
         from ultralytics import YOLO  # imported late so the node fails with a clear error
         self.model = YOLO(g('model_path'))
@@ -87,8 +106,19 @@ class CubePursuit(Node):
         self.K = None                    # fx, fy, cx, cy
         self.depth = None
         self.goal = None                 # smoothed (x, y) in vehicle frame
-        self.last_seen = 0.0
+        self.last_seen = time.monotonic()   # search starts search_delay after startup too
         self.last_speed = 0.0
+        # search state
+        self.searching = False
+        self.search_started = None
+        self.search_dir = 1              # +1 = steer left, -1 = steer right
+        self.search_steer = 0.0
+        self.search_until = 0.0
+        self.backup_until = 0.0
+        self.last_side = 1               # side (+1 left) where the cube was last seen
+        self.front_min = float('inf')
+        self.rear_min = float('inf')
+        self.scan_stamp = 0.0
 
         self.create_subscription(CameraInfo, g('camera_info_topic'), self.on_info, 10)
         self.use_depth = bool(g('depth_topic'))
@@ -97,6 +127,11 @@ class CubePursuit(Node):
                                      qos_profile_sensor_data)
         self.create_subscription(Image, g('image_topic'), self.on_image,
                                  qos_profile_sensor_data)
+        if self.use_scan:
+            self.create_subscription(LaserScan, g('scan_topic'), self.on_scan,
+                                     qos_profile_sensor_data)
+        elif self.search_enabled:
+            self.get_logger().warn('scan_topic is empty: searching WITHOUT obstacle avoidance')
         self.drive_pub = self.create_publisher(AckermannDriveStamped, g('drive_topic'), 10)
         self.goal_pub = self.create_publisher(PointStamped, 'cube_pursuit/goal', 10)
         self.dbg_pub = self.create_publisher(Image, 'cube_pursuit/debug', 1)
@@ -115,9 +150,20 @@ class CubePursuit(Node):
             img *= self.depth_scale
         self.depth = img
 
-    def on_image(self, msg):
-        if self.K is None:
-            return
+    def on_scan(self, msg):
+        r = np.asarray(msg.ranges, dtype=np.float32)
+        ang = msg.angle_min + np.arange(r.size) * msg.angle_increment
+        ok = np.isfinite(r) & (r > max(msg.range_min, 0.05)) & (r < msg.range_max)
+        half = math.radians(self.obs_fov)
+
+        def cone_min(center):
+            diff = np.abs(np.arctan2(np.sin(ang - center), np.cos(ang - center)))
+            sel = ok & (diff <= half)
+            return float(r[sel].min()) if sel.any() else float('inf')
+
+        self.front_min, self.rear_min = cone_min(0.0), cone_min(math.pi)
+        self.scan_stamp = time.monotonic()
+
     def on_image(self, msg):
         if self.K is None:
             return
@@ -126,7 +172,8 @@ class CubePursuit(Node):
                                  device=self.device or None, verbose=False)[0]
         best = self.pick_best(res, frame)
         self.get_logger().info(
-            f'yolo boxes={0 if res.boxes is None else len(res.boxes)} picked={best is not None}',
+            f'yolo boxes={0 if res.boxes is None else len(res.boxes)} '
+            f'picked={best is not None} searching={self.searching}',
             throttle_duration_sec=1.0)
         if best is None:
             if self.publish_debug:
@@ -145,6 +192,14 @@ class CubePursuit(Node):
             a = self.alpha
             self.goal = (a * gx + (1 - a) * self.goal[0], a * gy + (1 - a) * self.goal[1])
         self.last_seen = time.monotonic()
+        # cube found: leave search mode and remember which side it was on
+        if self.searching:
+            self.get_logger().info('cube found, search stopped')
+        self.searching = False
+        self.search_started = None
+        self.search_until = self.backup_until = 0.0
+        if abs(gy) > 0.02:
+            self.last_side = 1 if gy > 0 else -1
         self.control(msg.header.stamp)
         if self.publish_debug:
             self.debug(frame, (x1, y1, x2, y2), conf, msg.header)
@@ -213,10 +268,58 @@ class CubePursuit(Node):
         self.drive_pub.publish(m)
 
     def watchdog(self):
-        if time.monotonic() - self.last_seen > self.lost_timeout:
-            self.last_speed = 0.0
-            self.goal = None
+        now = time.monotonic()
+        lost = now - self.last_seen
+        if lost <= self.lost_timeout:
+            return
+        self.last_speed = 0.0
+        self.goal = None
+        if self.search_enabled and lost >= self.search_delay:
+            self.searching = True
+            self.search_step(now)
+        else:
+            self.searching = False
+            self.search_started = None
             self.send(0.0, 0.0)
+
+    def search_step(self, now):
+        """Random search: drive random arcs, back up from obstacles (needs /scan)."""
+        if self.search_started is None:
+            self.search_started = now
+            self.get_logger().info('cube lost: starting random search')
+        if self.search_timeout > 0 and now - self.search_started > self.search_timeout:
+            self.get_logger().warn('search timed out, stopped', throttle_duration_sec=5.0)
+            self.send(0.0, 0.0)
+            return
+        if self.use_scan and now - self.scan_stamp > 0.5:
+            self.get_logger().warn('no recent /scan data: not searching (stopped)',
+                                   throttle_duration_sec=5.0)
+            self.send(0.0, 0.0)
+            return
+        ms = self.p.max_steer
+        # reversing away from an obstacle (steer opposite so the heading turns toward search_dir)
+        if now < self.backup_until:
+            if self.rear_min < self.obs_dist:
+                self.backup_until = 0.0
+                self.send(0.0, 0.0)
+                return
+            self.send(-self.search_speed, -self.search_dir * ms)
+            return
+        if self.front_min < self.obs_dist:
+            self.search_dir = random.choice((-1, 1))
+            self.backup_until = now + self.backup_time
+            self.search_until = self.backup_until + random.uniform(self.turn_min, self.turn_max)
+            self.search_steer = random.uniform(0.6, 1.0) * ms
+            self.send(-self.search_speed, -self.search_dir * ms)
+            return
+        if now >= self.search_until:                  # pick a new random arc
+            if self.search_until == 0.0:              # first arc: toward where it was last seen
+                self.search_dir = self.last_side
+            else:
+                self.search_dir = random.choice((-1, 1))
+            self.search_steer = random.uniform(0.6, 1.0) * ms
+            self.search_until = now + random.uniform(self.turn_min, self.turn_max)
+        self.send(self.search_speed, self.search_dir * self.search_steer)
 
     def debug(self, frame, box, conf, header):
         import cv2
@@ -231,11 +334,13 @@ class CubePursuit(Node):
 
     def debug_none(self, annotated, header):
         import cv2
-        cv2.putText(annotated, 'NO TARGET', (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
+        label = 'NO TARGET - SEARCHING' if self.searching else 'NO TARGET'
+        cv2.putText(annotated, label, (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
                     0.7, (0, 0, 255), 2)
         out = self.bridge.cv2_to_imgmsg(annotated, 'bgr8')
         out.header = header
         self.dbg_pub.publish(out)
+
 
 def main():
     rclpy.init()

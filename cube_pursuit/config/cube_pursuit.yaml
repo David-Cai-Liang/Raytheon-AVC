@@ -33,3 +33,15 @@ cube_pursuit:
     curve_slowdown: 0.6
     lost_timeout: 0.5
     smoothing: 0.5
+
+    # --- random search when the cube is lost ---
+    search_enabled: true
+    search_delay: 1.5           # s lost before searching (car stops first)
+    search_speed: 0.4           # m/s
+    search_timeout: 60.0        # s, then stop; 0 = search forever
+    search_turn_min: 2.0        # s per random arc
+    search_turn_max: 4.0
+    scan_topic: /scan           # "" = search without obstacle avoidance (not recommended)
+    obstacle_distance: 0.6      # m
+    obstacle_half_fov: 35.0     # deg
+    backup_time: 1.0            # s
