@@ -38,10 +38,18 @@ cube_pursuit:
     search_enabled: true
     search_delay: 1.5           # s lost before searching (car stops first)
     search_speed: 0.4           # m/s
-    search_timeout: 60.0        # s, then stop; 0 = search forever
+    search_timeout: 0.0         # s, then stop; 0 = search forever
     search_turn_min: 2.0        # s per random arc
     search_turn_max: 4.0
     scan_topic: /scan           # "" = search without obstacle avoidance (not recommended)
     obstacle_distance: 0.6      # m
     obstacle_half_fov: 35.0     # deg
     backup_time: 1.0            # s
+
+    # --- arrival: cube directly in front -> park: no pursuit, no search ---
+    arrive_margin: 0.1          # m beyond stop_distance that counts as arrived
+    arrive_angle: 10.0          # deg, max bearing to count as "directly in front"
+    release_margin: 0.3         # m beyond stop_distance before pursuit resumes
+    release_angle: 25.0         # deg
+    park_clear_distance: 1.0    # m; parked and cube out of view: resume search only if lidar front is clear beyond this...
+    park_gone_delay: 2.0        # ...for this many seconds (no lidar: stay parked)

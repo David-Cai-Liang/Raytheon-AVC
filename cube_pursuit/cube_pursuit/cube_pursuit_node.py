@@ -65,13 +65,20 @@ class CubePursuit(Node):
         d('search_enabled', True)
         d('search_delay', 1.5)           # s without detection before searching starts
         d('search_speed', 0.4)           # m/s while searching
-        d('search_timeout', 60.0)        # s of searching before giving up (0 = never)
+        d('search_timeout', 0.0)         # s of searching before giving up (0 = search forever)
         d('search_turn_min', 2.0)        # s, each random arc lasts between these
         d('search_turn_max', 4.0)
         d('scan_topic', '/scan')         # LaserScan for obstacle avoidance; '' = search blind
         d('obstacle_distance', 0.6)      # m, back up when something is closer than this
         d('obstacle_half_fov', 35.0)     # deg, half-width of the front/rear check cone
         d('backup_time', 1.0)            # s of reversing after an obstacle
+        # --- arrival: cube directly in front -> park (stop pursuing AND searching) ---
+        d('arrive_margin', 0.1)          # m beyond stop_distance that counts as arrived
+        d('arrive_angle', 10.0)          # deg, max bearing of the cube to count as "in front"
+        d('release_margin', 0.3)         # m beyond stop_distance before it counts as left
+        d('release_angle', 25.0)         # deg, bearing at which it counts as left
+        d('park_clear_distance', 1.0)    # m; parked + cube out of view: front clear beyond this = cube gone
+        d('park_gone_delay', 2.0)        # s the front must stay clear before searching resumes
 
         g = lambda n: self.get_parameter(n).value
         self.p = PursuitParams(
@@ -98,6 +105,11 @@ class CubePursuit(Node):
         self.obs_dist, self.obs_fov = g('obstacle_distance'), g('obstacle_half_fov')
         self.backup_time = g('backup_time')
         self.use_scan = bool(g('scan_topic'))
+        self.arrive_margin = g('arrive_margin')
+        self.arrive_angle = math.radians(g('arrive_angle'))
+        self.release_margin = g('release_margin')
+        self.release_angle = math.radians(g('release_angle'))
+        self.park_clear, self.park_gone_delay = g('park_clear_distance'), g('park_gone_delay')
 
         from ultralytics import YOLO  # imported late so the node fails with a clear error
         self.model = YOLO(g('model_path'))
@@ -109,6 +121,9 @@ class CubePursuit(Node):
         self.last_seen = time.monotonic()   # search starts search_delay after startup too
         self.last_speed = 0.0
         # search state
+        self.arrived = False             # cube directly in front: parked, no search
+        self.clear_since = None          # when the lidar front cone became clear (parked)
+        self.backing = False             # reversing from an obstacle
         self.searching = False
         self.search_started = None
         self.search_dir = 1              # +1 = steer left, -1 = steer right
@@ -198,6 +213,7 @@ class CubePursuit(Node):
         self.searching = False
         self.search_started = None
         self.search_until = self.backup_until = 0.0
+        self.backing = False
         if abs(gy) > 0.02:
             self.last_side = 1 if gy > 0 else -1
         self.control(msg.header.stamp)
@@ -250,6 +266,24 @@ class CubePursuit(Node):
     def control(self, stamp):
         gx, gy = self.goal
         dist = math.hypot(gx, gy)
+        bearing = math.atan2(gy, gx)
+        if self.arrived:                       # leave only when clearly no longer in front
+            if (dist > self.p.stop_distance + self.release_margin
+                    or abs(bearing) > self.release_angle):
+                self.arrived = False
+                self.get_logger().info('cube no longer directly in front: pursuing again')
+        elif (dist <= self.p.stop_distance + self.arrive_margin
+                and abs(bearing) <= self.arrive_angle):
+            self.arrived = True
+            self.get_logger().info('cube directly in front: parked, search stopped')
+        if self.arrived:                       # parked: hold still
+            self.last_speed = 0.0
+            self.send(0.0, 0.0)
+            pm = PointStamped()
+            pm.header.stamp, pm.header.frame_id = stamp, 'base_link'
+            pm.point.x, pm.point.y = gx, gy
+            self.goal_pub.publish(pm)
+            return
         steer, (lx, ly) = pure_pursuit_steer(gx, gy, self.p, self.last_speed)
         speed = target_speed(dist, steer, self.p)
         self.last_speed = speed
@@ -270,6 +304,17 @@ class CubePursuit(Node):
     def watchdog(self):
         now = time.monotonic()
         lost = now - self.last_seen
+        if self.arrived:
+            if lost > self.lost_timeout and self.parked_cube_gone(now):
+                self.arrived = False           # lidar says nothing is ahead any more
+                self.clear_since = None
+                self.get_logger().info('parked, but nothing ahead any more: searching again')
+            else:                              # stay parked, even if the cube left the camera view
+                self.searching = False
+                self.search_started = None
+                self.last_speed = 0.0
+                self.send(0.0, 0.0)
+                return
         if lost <= self.lost_timeout:
             return
         self.last_speed = 0.0
@@ -281,6 +326,19 @@ class CubePursuit(Node):
             self.searching = False
             self.search_started = None
             self.send(0.0, 0.0)
+
+    def parked_cube_gone(self, now):
+        """Parked and the cube is out of view. Resume searching only if the lidar
+        has seen nothing in front for park_gone_delay; with no lidar, stay parked."""
+        if not self.use_scan or now - self.scan_stamp > 0.5:
+            self.clear_since = None
+            return False
+        if self.front_min <= self.park_clear:
+            self.clear_since = None
+            return False
+        if self.clear_since is None:
+            self.clear_since = now
+        return now - self.clear_since >= self.park_gone_delay
 
     def search_step(self, now):
         """Random search: drive random arcs, back up from obstacles (needs /scan)."""
@@ -298,15 +356,25 @@ class CubePursuit(Node):
             return
         ms = self.p.max_steer
         # reversing away from an obstacle (steer opposite so the heading turns toward search_dir)
-        if now < self.backup_until:
+        if self.backing:
+            clear = self.front_min >= self.obs_dist + 0.2
             if self.rear_min < self.obs_dist:
+                self.backing = False
                 self.backup_until = 0.0
                 self.send(0.0, 0.0)
                 return
-            self.send(-self.search_speed, -self.search_dir * ms)
-            return
+            if (now >= self.backup_until and clear) or now >= self.backup_until + 2.0:
+                self.backing = False           # done: carry on forward below
+            else:
+                self.send(-self.search_speed, -self.search_dir * ms)
+                return
         if self.front_min < self.obs_dist:
+            if self.rear_min < self.obs_dist:  # boxed in: wait instead of flip-flopping
+                self.get_logger().warn('boxed in by obstacles, waiting', throttle_duration_sec=5.0)
+                self.send(0.0, 0.0)
+                return
             self.search_dir = random.choice((-1, 1))
+            self.backing = True
             self.backup_until = now + self.backup_time
             self.search_until = self.backup_until + random.uniform(self.turn_min, self.turn_max)
             self.search_steer = random.uniform(0.6, 1.0) * ms
@@ -335,6 +403,8 @@ class CubePursuit(Node):
     def debug_none(self, annotated, header):
         import cv2
         label = 'NO TARGET - SEARCHING' if self.searching else 'NO TARGET'
+        if self.arrived:
+            label = 'ARRIVED - VIBRATING'
         cv2.putText(annotated, label, (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
                     0.7, (0, 0, 255), 2)
         out = self.bridge.cv2_to_imgmsg(annotated, 'bgr8')
