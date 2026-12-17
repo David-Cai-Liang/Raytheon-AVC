@@ -53,3 +53,6 @@ cube_pursuit:
     release_angle: 25.0         # deg
     park_clear_distance: 1.0    # m; parked and cube out of view: resume search only if lidar front is clear beyond this...
     park_gone_delay: 2.0        # ...for this many seconds (no lidar: stay parked)
+    near_lost_margin: 0.4       # m beyond stop_distance; cube vanishing closer than this = it is directly in front
+    near_lost_angle: 20.0       # deg, last bearing must be within this
+    near_lost_delay: 0.25       # s without detection before the car assumes it is parked there

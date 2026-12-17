@@ -79,6 +79,9 @@ class CubePursuit(Node):
         d('release_angle', 25.0)         # deg, bearing at which it counts as left
         d('park_clear_distance', 1.0)    # m; parked + cube out of view: front clear beyond this = cube gone
         d('park_gone_delay', 2.0)        # s the front must stay clear before searching resumes
+        d('near_lost_margin', 0.4)       # m beyond stop_distance: losing the cube closer than this = it is right in front
+        d('near_lost_angle', 20.0)       # deg: ...if its last bearing was within this
+        d('near_lost_delay', 0.25)       # s without detection before assuming it is parked in front
 
         g = lambda n: self.get_parameter(n).value
         self.p = PursuitParams(
@@ -110,6 +113,9 @@ class CubePursuit(Node):
         self.release_margin = g('release_margin')
         self.release_angle = math.radians(g('release_angle'))
         self.park_clear, self.park_gone_delay = g('park_clear_distance'), g('park_gone_delay')
+        self.near_margin = g('near_lost_margin')
+        self.near_angle = math.radians(g('near_lost_angle'))
+        self.near_delay = g('near_lost_delay')
 
         from ultralytics import YOLO  # imported late so the node fails with a clear error
         self.model = YOLO(g('model_path'))
@@ -123,6 +129,9 @@ class CubePursuit(Node):
         # search state
         self.arrived = False             # cube directly in front: parked, no search
         self.clear_since = None          # when the lidar front cone became clear (parked)
+        self.assumed = False             # parked because the cube vanished up close (a guess)
+        self.last_dist = None            # range / bearing of the most recent detection
+        self.last_bearing = 0.0
         self.backing = False             # reversing from an obstacle
         self.searching = False
         self.search_started = None
@@ -267,6 +276,10 @@ class CubePursuit(Node):
         gx, gy = self.goal
         dist = math.hypot(gx, gy)
         bearing = math.atan2(gy, gx)
+        self.last_dist, self.last_bearing = dist, abs(bearing)
+        if self.assumed:                       # parked on a guess: judge again from this real detection
+            self.assumed = False
+            self.arrived = False
         if self.arrived:                       # leave only when clearly no longer in front
             if (dist > self.p.stop_distance + self.release_margin
                     or abs(bearing) > self.release_angle):
@@ -318,9 +331,17 @@ class CubePursuit(Node):
             f'status={state} since_last_detection={lost:.1f}s goal={goal} '
             f'K={"ok" if self.K is not None else "MISSING"} scan_age={now - self.scan_stamp:.1f}s',
             throttle_duration_sec=1.0)
+        if (not self.arrived and self.last_dist is not None and lost > self.near_delay
+                and self.last_dist <= self.p.stop_distance + self.near_margin
+                and self.last_bearing <= self.near_angle):
+            self.arrived = self.assumed = True  # vanished up close, straight ahead: it is in front of us
+            self.goal = None                    # next detection starts a fresh estimate
+            self.get_logger().info(f'cube lost at {self.last_dist:.2f} m straight ahead: parked, not searching')
         if self.arrived:
             if lost > self.lost_timeout and self.parked_cube_gone(now):
                 self.arrived = False           # lidar says nothing is ahead any more
+                self.assumed = False
+                self.last_dist = None          # forget it, or the park would re-trigger
                 self.clear_since = None
                 self.get_logger().info('parked, but nothing ahead any more: searching again')
             else:                              # stay parked, even if the cube left the camera view
