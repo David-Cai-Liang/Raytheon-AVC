@@ -1,0 +1,6 @@
+dice_detector:
+  ros__parameters:
+    map_frame: map
+    min_area_px: 60
+    max_range_m: 6.0
+    merge_radius_m: 0.6

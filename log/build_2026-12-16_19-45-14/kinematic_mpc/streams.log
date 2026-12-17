@@ -1,0 +1,79 @@
+[3.577s] Invoking command in '/home/f1tenth/f1tenth_ws/src/f1tenth_mpc': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/kinematic_mpc build --build-base /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build install --record /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/install.log --install-scripts $base/lib/kinematic_mpc --single-version-externally-managed install_data
+[4.150s] /home/f1tenth/.local/lib/python3.10/site-packages/setuptools/dist.py:599: SetuptoolsDeprecationWarning: Invalid dash-separated key 'script-dir' in 'develop' (setup.cfg), please use the underscore name 'script_dir' instead.
+[4.150s] !!
+[4.150s] 
+[4.150s]         ********************************************************************************
+[4.150s]         Usage of dash-separated 'script-dir' will not be supported in future
+[4.150s]         versions. Please use the underscore name 'script_dir' instead.
+[4.150s] 
+[4.151s]         This deprecation is overdue, please update your project and remove deprecated
+[4.151s]         calls to avoid build errors in the future.
+[4.151s] 
+[4.151s]         See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+[4.151s]         ********************************************************************************
+[4.151s] 
+[4.151s] !!
+[4.151s]   opt = self._enforce_underscore(opt, section)
+[4.210s] /home/f1tenth/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'tests_require'
+[4.211s]   warnings.warn(msg)
+[4.325s] /home/f1tenth/.local/lib/python3.10/site-packages/setuptools/dist.py:599: SetuptoolsDeprecationWarning: Invalid dash-separated key 'script-dir' in 'develop' (setup.cfg), please use the underscore name 'script_dir' instead.
+[4.325s] !!
+[4.325s] 
+[4.326s]         ********************************************************************************
+[4.326s]         Usage of dash-separated 'script-dir' will not be supported in future
+[4.326s]         versions. Please use the underscore name 'script_dir' instead.
+[4.326s]         (Affected: kinematic_mpc).
+[4.326s] 
+[4.326s]         This deprecation is overdue, please update your project and remove deprecated
+[4.326s]         calls to avoid build errors in the future.
+[4.326s] 
+[4.326s]         See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+[4.327s]         ********************************************************************************
+[4.327s] 
+[4.327s] !!
+[4.327s]   opt = self._enforce_underscore(opt, section)
+[4.553s] running egg_info
+[4.611s] creating ../build/kinematic_mpc/kinematic_mpc.egg-info
+[4.613s] writing ../build/kinematic_mpc/kinematic_mpc.egg-info/PKG-INFO
+[4.616s] writing dependency_links to ../build/kinematic_mpc/kinematic_mpc.egg-info/dependency_links.txt
+[4.617s] writing requirements to ../build/kinematic_mpc/kinematic_mpc.egg-info/requires.txt
+[4.618s] writing top-level names to ../build/kinematic_mpc/kinematic_mpc.egg-info/top_level.txt
+[4.619s] writing manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+[4.738s] reading manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+[4.740s] writing manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+[4.741s] running build
+[4.741s] running build_py
+[4.741s] creating /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.742s] copying kinematic_mpc/kinematic_nmpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.744s] copying kinematic_mpc/kinematic_mpc_node.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.745s] copying kinematic_mpc/kinematic_mpc_node_cbf.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.747s] copying kinematic_mpc/kinematic_mpc_node_Astar.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.749s] copying kinematic_mpc/utils.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.749s] copying kinematic_mpc/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.750s] copying kinematic_mpc/kinematic_mpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+[4.753s] running install
+[4.784s] running install_lib
+[4.882s] creating /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.882s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_nmpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.883s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.883s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_cbf.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.884s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_Astar.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.885s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/utils.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.886s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.886s] copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+[4.888s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_nmpc_node_soft_min.py to kinematic_nmpc_node_soft_min.cpython-310.pyc
+[4.928s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node.py to kinematic_mpc_node.cpython-310.pyc
+[4.947s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_cbf.py to kinematic_mpc_node_cbf.cpython-310.pyc
+[4.962s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_Astar.py to kinematic_mpc_node_Astar.cpython-310.pyc
+[5.025s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/utils.py to utils.cpython-310.pyc
+[5.026s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/__init__.py to __init__.cpython-310.pyc
+[5.028s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_soft_min.py to kinematic_mpc_node_soft_min.cpython-310.pyc
+[5.070s] running install_data
+[5.071s] creating /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/ament_index/resource_index/packages
+[5.071s] copying resource/kinematic_mpc -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/ament_index/resource_index/packages
+[5.071s] copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/kinematic_mpc
+[5.072s] running install_egg_info
+[5.165s] Copying ../build/kinematic_mpc/kinematic_mpc.egg-info to /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc-0.0.0-py3.10.egg-info
+[5.167s] running install_scripts
+[5.885s] writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/install.log'
+[6.075s] Invoked command in '/home/f1tenth/f1tenth_ws/src/f1tenth_mpc' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/kinematic_mpc build --build-base /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build install --record /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/install.log --install-scripts $base/lib/kinematic_mpc --single-version-externally-managed install_data

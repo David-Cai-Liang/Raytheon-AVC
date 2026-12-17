@@ -1,0 +1,2 @@
+[console_scripts]
+drive_one_meter = drive_test.drive_one_meter:main

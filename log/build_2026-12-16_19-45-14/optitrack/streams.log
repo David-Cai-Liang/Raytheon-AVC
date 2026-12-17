@@ -1,0 +1,48 @@
+[5.953s] Invoking command in '/home/f1tenth/f1tenth_ws/src/optitrack': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/optitrack/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/optitrack build --build-base /home/f1tenth/f1tenth_ws/src/build/optitrack/build install --record /home/f1tenth/f1tenth_ws/src/build/optitrack/install.log --install-scripts $base/lib/optitrack --single-version-externally-managed install_data
+[7.345s] running egg_info
+[7.421s] creating ../build/optitrack/optitrack.egg-info
+[7.434s] writing ../build/optitrack/optitrack.egg-info/PKG-INFO
+[7.437s] writing dependency_links to ../build/optitrack/optitrack.egg-info/dependency_links.txt
+[7.438s] writing entry points to ../build/optitrack/optitrack.egg-info/entry_points.txt
+[7.439s] writing requirements to ../build/optitrack/optitrack.egg-info/requires.txt
+[7.440s] writing top-level names to ../build/optitrack/optitrack.egg-info/top_level.txt
+[7.442s] writing manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+[7.608s] reading manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+[7.619s] writing manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+[7.627s] running build
+[7.628s] running build_py
+[7.629s] creating /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.630s] copying optitrack/DataDescriptions.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.638s] copying optitrack/optitrack_test.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.639s] copying optitrack/NatNetClient.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.642s] copying optitrack/util.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.644s] copying optitrack/MoCapData.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.647s] copying optitrack/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.648s] copying optitrack/optitrack_node.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+[7.650s] running install
+[7.666s] running install_lib
+[7.760s] creating /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.761s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/DataDescriptions.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.763s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/optitrack_test.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.774s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/NatNetClient.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.776s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/util.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.777s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/MoCapData.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.778s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.779s] copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/optitrack_node.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+[7.783s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/DataDescriptions.py to DataDescriptions.cpython-310.pyc
+[7.794s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/optitrack_test.py to optitrack_test.cpython-310.pyc
+[7.803s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/NatNetClient.py to NatNetClient.cpython-310.pyc
+[7.836s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/util.py to util.cpython-310.pyc
+[7.847s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/MoCapData.py to MoCapData.cpython-310.pyc
+[7.867s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/__init__.py to __init__.cpython-310.pyc
+[7.878s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/optitrack_node.py to optitrack_node.cpython-310.pyc
+[7.884s] running install_data
+[7.886s] creating /home/f1tenth/f1tenth_ws/src/install/optitrack/share/ament_index/resource_index/packages
+[7.888s] copying resource/optitrack -> /home/f1tenth/f1tenth_ws/src/install/optitrack/share/ament_index/resource_index/packages
+[7.890s] copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/optitrack/share/optitrack
+[7.893s] running install_egg_info
+[7.991s] Copying ../build/optitrack/optitrack.egg-info to /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack-0.0.0-py3.10.egg-info
+[7.997s] running install_scripts
+[8.671s] Installing optitrack_node script to /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/optitrack
+[8.683s] writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/optitrack/install.log'
+[8.915s] Invoked command in '/home/f1tenth/f1tenth_ws/src/optitrack' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/optitrack/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/optitrack build --build-base /home/f1tenth/f1tenth_ws/src/build/optitrack/build install --record /home/f1tenth/f1tenth_ws/src/build/optitrack/install.log --install-scripts $base/lib/optitrack --single-version-externally-managed install_data

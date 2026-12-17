@@ -1,0 +1,46 @@
+running egg_info
+creating ../build/optitrack/optitrack.egg-info
+writing ../build/optitrack/optitrack.egg-info/PKG-INFO
+writing dependency_links to ../build/optitrack/optitrack.egg-info/dependency_links.txt
+writing entry points to ../build/optitrack/optitrack.egg-info/entry_points.txt
+writing requirements to ../build/optitrack/optitrack.egg-info/requires.txt
+writing top-level names to ../build/optitrack/optitrack.egg-info/top_level.txt
+writing manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+reading manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+writing manifest file '../build/optitrack/optitrack.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/DataDescriptions.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/optitrack_test.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/NatNetClient.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/util.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/MoCapData.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+copying optitrack/optitrack_node.py -> /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack
+running install
+running install_lib
+creating /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/DataDescriptions.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/optitrack_test.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/NatNetClient.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/util.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/MoCapData.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+copying /home/f1tenth/f1tenth_ws/src/build/optitrack/build/lib/optitrack/optitrack_node.py -> /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/DataDescriptions.py to DataDescriptions.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/optitrack_test.py to optitrack_test.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/NatNetClient.py to NatNetClient.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/util.py to util.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/MoCapData.py to MoCapData.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack/optitrack_node.py to optitrack_node.cpython-310.pyc
+running install_data
+creating /home/f1tenth/f1tenth_ws/src/install/optitrack/share/ament_index/resource_index/packages
+copying resource/optitrack -> /home/f1tenth/f1tenth_ws/src/install/optitrack/share/ament_index/resource_index/packages
+copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/optitrack/share/optitrack
+running install_egg_info
+Copying ../build/optitrack/optitrack.egg-info to /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/python3.10/site-packages/optitrack-0.0.0-py3.10.egg-info
+running install_scripts
+Installing optitrack_node script to /home/f1tenth/f1tenth_ws/src/install/optitrack/lib/optitrack
+writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/optitrack/install.log'

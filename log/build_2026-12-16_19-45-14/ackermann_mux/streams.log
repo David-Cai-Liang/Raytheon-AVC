@@ -1,0 +1,98 @@
+[0.094s] Invoking command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake /home/f1tenth/f1tenth_ws/src/f1tenth_system/ackermann_mux -DCMAKE_INSTALL_PREFIX=/home/f1tenth/f1tenth_ws/src/install/ackermann_mux
+[1.130s] -- The C compiler identification is GNU 11.4.0
+[1.626s] -- The CXX compiler identification is GNU 11.4.0
+[1.642s] -- Detecting C compiler ABI info
+[1.828s] -- Detecting C compiler ABI info - done
+[1.839s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.840s] -- Detecting C compile features
+[1.842s] -- Detecting C compile features - done
+[1.860s] -- Detecting CXX compiler ABI info
+[2.052s] -- Detecting CXX compiler ABI info - done
+[2.080s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.080s] -- Detecting CXX compile features
+[2.080s] -- Detecting CXX compile features - done
+[2.103s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[3.227s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[3.546s] -- Found rclcpp: 16.0.21 (/opt/ros/humble/share/rclcpp/cmake)
+[3.700s] -- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[3.716s] -- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[3.743s] -- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[3.783s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[3.831s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.995s] -- Found rmw_implementation_cmake: 6.1.4 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[4.008s] -- Found rmw_cyclonedds_cpp: 1.3.5 (/opt/ros/humble/share/rmw_cyclonedds_cpp/cmake)
+[4.102s] -- Using RMW implementation 'rmw_cyclonedds_cpp' as default
+[4.160s] -- Looking for pthread.h
+[4.352s] -- Looking for pthread.h - found
+[4.356s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[4.525s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[4.526s] -- Found Threads: TRUE  
+[4.679s] -- Found ackermann_msgs: 2.0.2 (/opt/ros/humble/share/ackermann_msgs/cmake)
+[4.726s] -- Found diagnostic_updater: 4.0.7 (/opt/ros/humble/share/diagnostic_updater/cmake)
+[4.799s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[5.144s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[5.208s] -- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+[5.227s] -- Found PythonLibs: /usr/lib/aarch64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+[5.227s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[5.227s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[5.227s] -- Using PYTHON_LIBRARIES: /usr/lib/aarch64-linux-gnu/libpython3.10.so
+[5.281s] -- Found PythonExtra: .so  
+[5.328s] -- Added test 'xmllint' to check XML markup files
+[5.331s] -- Added test 'copyright' to check source files copyright and LICENSE
+[5.337s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[5.337s] -- Configured cppcheck include dirs: /home/f1tenth/f1tenth_ws/src/f1tenth_system/ackermann_mux/include
+[5.337s] -- Configured cppcheck exclude dirs and/or files: 
+[5.341s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[5.341s] -- Configured cpplint exclude dirs and/or files: 
+[5.344s] -- Added test 'flake8' to check Python code syntax and style conventions
+[5.347s] -- Added test 'lint_cmake' to check CMake code style
+[5.349s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[5.353s] -- Added test 'uncrustify' to check C / C++ code style
+[5.354s] -- Configured uncrustify additional arguments: 
+[5.361s] -- Configuring done
+[5.384s] -- Generating done
+[5.392s] -- Build files have been written to: /home/f1tenth/f1tenth_ws/src/build/ackermann_mux
+[5.828s] Invoked command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake /home/f1tenth/f1tenth_ws/src/f1tenth_system/ackermann_mux -DCMAKE_INSTALL_PREFIX=/home/f1tenth/f1tenth_ws/src/install/ackermann_mux
+[5.831s] Invoking command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake --build /home/f1tenth/f1tenth_ws/src/build/ackermann_mux -- -j6 -l6
+[5.975s] [ 25%] [32mBuilding CXX object CMakeFiles/ackermann_mux.dir/src/ackermann_mux.cpp.o[0m
+[5.992s] [ 50%] [32mBuilding CXX object CMakeFiles/ackermann_mux.dir/src/ackermann_mux_node.cpp.o[0m
+[6.010s] [ 75%] [32mBuilding CXX object CMakeFiles/ackermann_mux.dir/src/ackermann_mux_diagnostics.cpp.o[0m
+[44.949s] [100%] [32m[1mLinking CXX executable ackermann_mux[0m
+[46.261s] [100%] Built target ackermann_mux
+[46.285s] Invoked command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake --build /home/f1tenth/f1tenth_ws/src/build/ackermann_mux -- -j6 -l6
+[46.288s] Invoking command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake --install /home/f1tenth/f1tenth_ws/src/build/ackermann_mux
+[46.309s] -- Install configuration: ""
+[46.310s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/lib/ackermann_mux/ackermann_mux
+[46.318s] -- Set runtime path of "/home/f1tenth/f1tenth_ws/src/install/ackermann_mux/lib/ackermann_mux/ackermann_mux" to ""
+[46.318s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/launch
+[46.319s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/launch/ackermann_mux_launch.py
+[46.319s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/config
+[46.319s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/config/joystick.yaml
+[46.320s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/config/ackermann_mux_topics.yaml
+[46.320s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/config/ackermann_mux_locks.yaml
+[46.321s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include
+[46.321s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux
+[46.322s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/utils.hpp
+[46.322s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/params_helpers.hpp
+[46.322s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/ackermann_mux_diagnostics_status.hpp
+[46.322s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/ackermann_mux_diagnostics.hpp
+[46.323s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/ackermann_mux.hpp
+[46.325s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/include/ackermann_mux/topic_handle.hpp
+[46.327s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ament_index/resource_index/package_run_dependencies/ackermann_mux
+[46.328s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ament_index/resource_index/parent_prefix_path/ackermann_mux
+[46.330s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/environment/ament_prefix_path.sh
+[46.331s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/environment/ament_prefix_path.dsv
+[46.331s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/environment/path.sh
+[46.332s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/environment/path.dsv
+[46.333s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/local_setup.bash
+[46.333s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/local_setup.sh
+[46.334s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/local_setup.zsh
+[46.334s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/local_setup.dsv
+[46.335s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/package.dsv
+[46.336s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ament_index/resource_index/packages/ackermann_mux
+[46.336s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/cmake/ament_cmake_export_include_directories-extras.cmake
+[46.337s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/cmake/ament_cmake_export_dependencies-extras.cmake
+[46.338s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/cmake/ackermann_muxConfig.cmake
+[46.338s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/cmake/ackermann_muxConfig-version.cmake
+[46.339s] -- Installing: /home/f1tenth/f1tenth_ws/src/install/ackermann_mux/share/ackermann_mux/package.xml
+[46.348s] Invoked command in '/home/f1tenth/f1tenth_ws/src/build/ackermann_mux' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/f1tenth/f1tenth_ws/install/f1tenth_stack:/home/f1tenth/f1tenth_ws/install/joy_teleop:/home/f1tenth/f1tenth_ws/install/optitrack:/home/f1tenth/f1tenth_ws/install/mouse_teleop:/home/f1tenth/f1tenth_ws/install/kinematic_mpc:/home/f1tenth/f1tenth_ws/install/key_teleop:/home/f1tenth/f1tenth_ws/install/drive_test:/home/f1tenth/f1tenth_ws/install/cubepursuit2:/home/f1tenth/f1tenth_ws/install/cube_pursuit_2:/home/f1tenth/f1tenth_ws/install/cube_pursuit:/home/f1tenth/sim_ws/install/particle_filter:/home/f1tenth/sim_ws/install/f1tenth_gym_ros:/opt/ros/humble /usr/bin/cmake --install /home/f1tenth/f1tenth_ws/src/build/ackermann_mux

@@ -1,0 +1,77 @@
+/home/f1tenth/.local/lib/python3.10/site-packages/setuptools/dist.py:599: SetuptoolsDeprecationWarning: Invalid dash-separated key 'script-dir' in 'develop' (setup.cfg), please use the underscore name 'script_dir' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'script-dir' will not be supported in future
+        versions. Please use the underscore name 'script_dir' instead.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/home/f1tenth/.local/lib/python3.10/site-packages/setuptools/_distutils/dist.py:289: UserWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/home/f1tenth/.local/lib/python3.10/site-packages/setuptools/dist.py:599: SetuptoolsDeprecationWarning: Invalid dash-separated key 'script-dir' in 'develop' (setup.cfg), please use the underscore name 'script_dir' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'script-dir' will not be supported in future
+        versions. Please use the underscore name 'script_dir' instead.
+        (Affected: kinematic_mpc).
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+running egg_info
+creating ../build/kinematic_mpc/kinematic_mpc.egg-info
+writing ../build/kinematic_mpc/kinematic_mpc.egg-info/PKG-INFO
+writing dependency_links to ../build/kinematic_mpc/kinematic_mpc.egg-info/dependency_links.txt
+writing requirements to ../build/kinematic_mpc/kinematic_mpc.egg-info/requires.txt
+writing top-level names to ../build/kinematic_mpc/kinematic_mpc.egg-info/top_level.txt
+writing manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+reading manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+writing manifest file '../build/kinematic_mpc/kinematic_mpc.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/kinematic_nmpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/kinematic_mpc_node.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/kinematic_mpc_node_cbf.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/kinematic_mpc_node_Astar.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/utils.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+copying kinematic_mpc/kinematic_mpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc
+running install
+running install_lib
+creating /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_nmpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_cbf.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_Astar.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/utils.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+copying /home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/build/lib/kinematic_mpc/kinematic_mpc_node_soft_min.py -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_nmpc_node_soft_min.py to kinematic_nmpc_node_soft_min.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node.py to kinematic_mpc_node.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_cbf.py to kinematic_mpc_node_cbf.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_Astar.py to kinematic_mpc_node_Astar.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/utils.py to utils.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc/kinematic_mpc_node_soft_min.py to kinematic_mpc_node_soft_min.cpython-310.pyc
+running install_data
+creating /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/ament_index/resource_index/packages
+copying resource/kinematic_mpc -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/ament_index/resource_index/packages
+copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/share/kinematic_mpc
+running install_egg_info
+Copying ../build/kinematic_mpc/kinematic_mpc.egg-info to /home/f1tenth/f1tenth_ws/src/install/kinematic_mpc/lib/python3.10/site-packages/kinematic_mpc-0.0.0-py3.10.egg-info
+running install_scripts
+writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/kinematic_mpc/install.log'

@@ -1,0 +1,35 @@
+running egg_info
+creating ../build/cubepursuit2/cubepursuit2.egg-info
+writing ../build/cubepursuit2/cubepursuit2.egg-info/PKG-INFO
+writing dependency_links to ../build/cubepursuit2/cubepursuit2.egg-info/dependency_links.txt
+writing entry points to ../build/cubepursuit2/cubepursuit2.egg-info/entry_points.txt
+writing requirements to ../build/cubepursuit2/cubepursuit2.egg-info/requires.txt
+writing top-level names to ../build/cubepursuit2/cubepursuit2.egg-info/top_level.txt
+writing manifest file '../build/cubepursuit2/cubepursuit2.egg-info/SOURCES.txt'
+reading manifest file '../build/cubepursuit2/cubepursuit2.egg-info/SOURCES.txt'
+writing manifest file '../build/cubepursuit2/cubepursuit2.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/f1tenth/f1tenth_ws/src/build/cubepursuit2/build/lib/cubepursuit2
+copying cubepursuit2/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/cubepursuit2/build/lib/cubepursuit2
+copying cubepursuit2/dice_detector.py -> /home/f1tenth/f1tenth_ws/src/build/cubepursuit2/build/lib/cubepursuit2
+running install
+running install_lib
+creating /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2
+copying /home/f1tenth/f1tenth_ws/src/build/cubepursuit2/build/lib/cubepursuit2/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2
+copying /home/f1tenth/f1tenth_ws/src/build/cubepursuit2/build/lib/cubepursuit2/dice_detector.py -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2/dice_detector.py to dice_detector.cpython-310.pyc
+running install_data
+creating /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/ament_index/resource_index/packages
+copying resource/cubepursuit2 -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/ament_index/resource_index/packages
+copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/cubepursuit2
+creating /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/cubepursuit2/config
+copying config/dice_detector.yaml -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/cubepursuit2/config
+creating /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/cubepursuit2/launch
+copying launch/dice_detector.launch.py -> /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/share/cubepursuit2/launch
+running install_egg_info
+Copying ../build/cubepursuit2/cubepursuit2.egg-info to /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/python3.10/site-packages/cubepursuit2-0.1.1-py3.10.egg-info
+running install_scripts
+Installing dice_detector script to /home/f1tenth/f1tenth_ws/src/install/cubepursuit2/lib/cubepursuit2
+writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/cubepursuit2/install.log'

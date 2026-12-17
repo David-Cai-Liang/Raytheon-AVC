@@ -1,0 +1,2 @@
+[console_scripts]
+dice_detector = cubepursuit2.dice_detector:main

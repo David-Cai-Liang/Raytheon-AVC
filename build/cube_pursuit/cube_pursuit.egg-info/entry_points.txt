@@ -1,0 +1,2 @@
+[console_scripts]
+cube_pursuit_node = cube_pursuit.cube_pursuit_node:main

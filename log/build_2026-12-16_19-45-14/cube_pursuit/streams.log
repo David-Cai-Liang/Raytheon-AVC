@@ -1,0 +1,24 @@
+[2.919s] Invoking command in '/home/f1tenth/f1tenth_ws/src/cube_pursuit': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/cube_pursuit build --build-base /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build install --record /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log --install-scripts $base/lib/cube_pursuit --single-version-externally-managed install_data
+[3.508s] running egg_info
+[3.545s] writing ../build/cube_pursuit/cube_pursuit.egg-info/PKG-INFO
+[3.547s] writing dependency_links to ../build/cube_pursuit/cube_pursuit.egg-info/dependency_links.txt
+[3.548s] writing entry points to ../build/cube_pursuit/cube_pursuit.egg-info/entry_points.txt
+[3.549s] writing requirements to ../build/cube_pursuit/cube_pursuit.egg-info/requires.txt
+[3.550s] writing top-level names to ../build/cube_pursuit/cube_pursuit.egg-info/top_level.txt
+[3.627s] reading manifest file '../build/cube_pursuit/cube_pursuit.egg-info/SOURCES.txt'
+[3.630s] writing manifest file '../build/cube_pursuit/cube_pursuit.egg-info/SOURCES.txt'
+[3.631s] running build
+[3.632s] running build_py
+[3.633s] copying cube_pursuit/color.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[3.634s] copying cube_pursuit/cube_pursuit_node.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[3.635s] running install
+[3.643s] running install_lib
+[3.685s] running install_data
+[3.686s] copying config/cube_pursuit.yaml -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit/config
+[3.687s] running install_egg_info
+[3.731s] removing '/home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit-0.1.0-py3.10.egg-info' (and everything under it)
+[3.736s] Copying ../build/cube_pursuit/cube_pursuit.egg-info to /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit-0.1.0-py3.10.egg-info
+[3.736s] running install_scripts
+[4.016s] Installing cube_pursuit_node script to /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/cube_pursuit
+[4.019s] writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log'
+[4.163s] Invoked command in '/home/f1tenth/f1tenth_ws/src/cube_pursuit' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/cube_pursuit build --build-base /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build install --record /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log --install-scripts $base/lib/cube_pursuit --single-version-externally-managed install_data

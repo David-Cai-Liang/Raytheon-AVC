@@ -1,0 +1,2 @@
+[console_scripts]
+optitrack_node = optitrack.optitrack_node:main

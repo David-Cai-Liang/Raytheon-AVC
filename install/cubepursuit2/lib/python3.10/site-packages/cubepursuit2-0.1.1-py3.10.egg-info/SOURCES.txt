@@ -1,0 +1,15 @@
+package.xml
+setup.cfg
+setup.py
+../build/cubepursuit2/cubepursuit2.egg-info/PKG-INFO
+../build/cubepursuit2/cubepursuit2.egg-info/SOURCES.txt
+../build/cubepursuit2/cubepursuit2.egg-info/dependency_links.txt
+../build/cubepursuit2/cubepursuit2.egg-info/entry_points.txt
+../build/cubepursuit2/cubepursuit2.egg-info/requires.txt
+../build/cubepursuit2/cubepursuit2.egg-info/top_level.txt
+../build/cubepursuit2/cubepursuit2.egg-info/zip-safe
+config/dice_detector.yaml
+cubepursuit2/__init__.py
+cubepursuit2/dice_detector.py
+launch/dice_detector.launch.py
+resource/cubepursuit2

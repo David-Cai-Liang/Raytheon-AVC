@@ -118,15 +118,25 @@ class CubePursuit(Node):
     def on_image(self, msg):
         if self.K is None:
             return
+    def on_image(self, msg):
+        if self.K is None:
+            return
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         res = self.model.predict(frame, conf=self.conf, imgsz=self.imgsz,
                                  device=self.device or None, verbose=False)[0]
         best = self.pick_best(res, frame)
+        self.get_logger().info(
+            f'yolo boxes={0 if res.boxes is None else len(res.boxes)} picked={best is not None}',
+            throttle_duration_sec=1.0)
         if best is None:
+            if self.publish_debug:
+                self.debug_none(res.plot(), msg.header)
             return
         x1, y1, x2, y2, conf = best
         pt = self.locate(x1, y1, x2, y2)
         if pt is None:
+            if self.publish_debug:
+                self.debug_none(res.plot(), msg.header)
             return
         gx, gy = optical_to_vehicle(pt[0], pt[2], self.cam_x, self.cam_y)
         if self.goal is None:
@@ -219,6 +229,13 @@ class CubePursuit(Node):
         out.header = header
         self.dbg_pub.publish(out)
 
+    def debug_none(self, annotated, header):
+        import cv2
+        cv2.putText(annotated, 'NO TARGET', (10, 25), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7, (0, 0, 255), 2)
+        out = self.bridge.cv2_to_imgmsg(annotated, 'bgr8')
+        out.header = header
+        self.dbg_pub.publish(out)
 
 def main():
     rclpy.init()

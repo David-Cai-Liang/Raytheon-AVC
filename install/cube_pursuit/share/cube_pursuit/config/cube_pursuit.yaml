@@ -1,0 +1,35 @@
+cube_pursuit:
+  ros__parameters:
+    model_path: /home/f1tenth/cube_training/dice_pilot_a3wwOlia/runs/pilot/weights/best.pt   # your trained weights (.pt, or .engine for TensorRT)
+    device: "cuda:0"
+    conf: 0.5
+    imgsz: 640
+    target_class: -1            # single-class model
+
+    # Die color filter applied to each YOLO box (HSV check on the box centre).
+    # "" = any color. One of: red orange yellow green blue purple white black,
+    # or a comma list such as "red,blue".
+    target_color: "yellow"
+    color_min_fraction: 0.25    # lower for dice with many pips / glare
+    color_crop: 0.6
+
+    image_topic: /camera/camera/color/image_raw
+    depth_topic: /camera/camera/aligned_depth_to_color/image_raw   # "" to use size-based range
+    camera_info_topic: /camera/camera/color/camera_info
+    cube_size: 0.05             # MEASURE your cube edge (m)
+
+    cam_x: 0.25                 # camera position relative to rear axle (m) -- MEASURE
+    cam_y: 0.0
+
+    drive_topic: /drive
+    wheelbase: 0.3302
+    max_steer: 0.4189
+    lookahead_min: 0.5
+    lookahead_max: 2.0
+    lookahead_gain: 0.5
+    stop_distance: 0.6
+    max_speed: 1.0              # start slow
+    min_speed: 0.4
+    curve_slowdown: 0.6
+    lost_timeout: 0.5
+    smoothing: 0.5

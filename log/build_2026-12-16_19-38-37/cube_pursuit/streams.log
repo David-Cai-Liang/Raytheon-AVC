@@ -1,0 +1,43 @@
+[1.667s] Invoking command in '/home/f1tenth/f1tenth_ws/src/cube_pursuit': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/cube_pursuit build --build-base /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build install --record /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log --install-scripts $base/lib/cube_pursuit --single-version-externally-managed install_data
+[2.250s] running egg_info
+[2.283s] creating ../build/cube_pursuit/cube_pursuit.egg-info
+[2.283s] writing ../build/cube_pursuit/cube_pursuit.egg-info/PKG-INFO
+[2.284s] writing dependency_links to ../build/cube_pursuit/cube_pursuit.egg-info/dependency_links.txt
+[2.285s] writing entry points to ../build/cube_pursuit/cube_pursuit.egg-info/entry_points.txt
+[2.285s] writing requirements to ../build/cube_pursuit/cube_pursuit.egg-info/requires.txt
+[2.285s] writing top-level names to ../build/cube_pursuit/cube_pursuit.egg-info/top_level.txt
+[2.285s] writing manifest file '../build/cube_pursuit/cube_pursuit.egg-info/SOURCES.txt'
+[2.362s] reading manifest file '../build/cube_pursuit/cube_pursuit.egg-info/SOURCES.txt'
+[2.363s] writing manifest file '../build/cube_pursuit/cube_pursuit.egg-info/SOURCES.txt'
+[2.364s] running build
+[2.364s] running build_py
+[2.364s] creating /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[2.365s] copying cube_pursuit/color.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[2.365s] copying cube_pursuit/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[2.365s] copying cube_pursuit/pure_pursuit.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[2.366s] copying cube_pursuit/cube_pursuit_node.py -> /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit
+[2.367s] running install
+[2.374s] running install_lib
+[2.410s] creating /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit
+[2.411s] copying /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit/color.py -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit
+[2.411s] copying /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit
+[2.411s] copying /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit/pure_pursuit.py -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit
+[2.411s] copying /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build/lib/cube_pursuit/cube_pursuit_node.py -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit
+[2.413s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit/color.py to color.cpython-310.pyc
+[2.414s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit/__init__.py to __init__.cpython-310.pyc
+[2.415s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit/pure_pursuit.py to pure_pursuit.cpython-310.pyc
+[2.416s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit/cube_pursuit_node.py to cube_pursuit_node.cpython-310.pyc
+[2.420s] running install_data
+[2.420s] creating /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/ament_index/resource_index/packages
+[2.421s] copying resource/cube_pursuit -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/ament_index/resource_index/packages
+[2.421s] copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit
+[2.422s] creating /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit/config
+[2.422s] copying config/cube_pursuit.yaml -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit/config
+[2.422s] creating /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit/launch
+[2.422s] copying launch/cube_pursuit.launch.py -> /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/share/cube_pursuit/launch
+[2.423s] running install_egg_info
+[2.462s] Copying ../build/cube_pursuit/cube_pursuit.egg-info to /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages/cube_pursuit-0.1.0-py3.10.egg-info
+[2.464s] running install_scripts
+[2.752s] Installing cube_pursuit_node script to /home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/cube_pursuit
+[2.753s] writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log'
+[2.827s] Invoked command in '/home/f1tenth/f1tenth_ws/src/cube_pursuit' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/cube_pursuit/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/cube_pursuit/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/cube_pursuit build --build-base /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/build install --record /home/f1tenth/f1tenth_ws/src/build/cube_pursuit/install.log --install-scripts $base/lib/cube_pursuit --single-version-externally-managed install_data

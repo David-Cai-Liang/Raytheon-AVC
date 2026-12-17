@@ -1,0 +1,33 @@
+[3.395s] Invoking command in '/home/f1tenth/f1tenth_ws/src/drive_test': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/drive_test/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/drive_test build --build-base /home/f1tenth/f1tenth_ws/src/build/drive_test/build install --record /home/f1tenth/f1tenth_ws/src/build/drive_test/install.log --install-scripts $base/lib/drive_test --single-version-externally-managed install_data
+[4.997s] running egg_info
+[5.053s] creating ../build/drive_test/drive_test.egg-info
+[5.053s] writing ../build/drive_test/drive_test.egg-info/PKG-INFO
+[5.055s] writing dependency_links to ../build/drive_test/drive_test.egg-info/dependency_links.txt
+[5.055s] writing entry points to ../build/drive_test/drive_test.egg-info/entry_points.txt
+[5.056s] writing requirements to ../build/drive_test/drive_test.egg-info/requires.txt
+[5.056s] writing top-level names to ../build/drive_test/drive_test.egg-info/top_level.txt
+[5.056s] writing manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+[5.160s] reading manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+[5.163s] writing manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+[5.163s] running build
+[5.163s] running build_py
+[5.164s] creating /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+[5.165s] copying drive_test/drive_one_meter.py -> /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+[5.167s] copying drive_test/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+[5.168s] running install
+[5.201s] running install_lib
+[5.325s] creating /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+[5.326s] copying /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test/drive_one_meter.py -> /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+[5.327s] copying /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+[5.331s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test/drive_one_meter.py to drive_one_meter.cpython-310.pyc
+[5.340s] byte-compiling /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test/__init__.py to __init__.cpython-310.pyc
+[5.343s] running install_data
+[5.346s] creating /home/f1tenth/f1tenth_ws/src/install/drive_test/share/ament_index/resource_index/packages
+[5.347s] copying resource/drive_test -> /home/f1tenth/f1tenth_ws/src/install/drive_test/share/ament_index/resource_index/packages
+[5.347s] copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/drive_test/share/drive_test
+[5.355s] running install_egg_info
+[5.405s] Copying ../build/drive_test/drive_test.egg-info to /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test-0.0.0-py3.10.egg-info
+[5.412s] running install_scripts
+[6.238s] Installing drive_one_meter script to /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/drive_test
+[6.239s] writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/drive_test/install.log'
+[7.937s] Invoked command in '/home/f1tenth/f1tenth_ws/src/drive_test' returned '0': PYTHONPATH=/home/f1tenth/f1tenth_ws/src/build/drive_test/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/drive_test build --build-base /home/f1tenth/f1tenth_ws/src/build/drive_test/build install --record /home/f1tenth/f1tenth_ws/src/build/drive_test/install.log --install-scripts $base/lib/drive_test --single-version-externally-managed install_data

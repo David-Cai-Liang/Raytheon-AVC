@@ -1,0 +1,31 @@
+running egg_info
+creating ../build/drive_test/drive_test.egg-info
+writing ../build/drive_test/drive_test.egg-info/PKG-INFO
+writing dependency_links to ../build/drive_test/drive_test.egg-info/dependency_links.txt
+writing entry points to ../build/drive_test/drive_test.egg-info/entry_points.txt
+writing requirements to ../build/drive_test/drive_test.egg-info/requires.txt
+writing top-level names to ../build/drive_test/drive_test.egg-info/top_level.txt
+writing manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+reading manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+writing manifest file '../build/drive_test/drive_test.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+copying drive_test/drive_one_meter.py -> /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+copying drive_test/__init__.py -> /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test
+running install
+running install_lib
+creating /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+copying /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test/drive_one_meter.py -> /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+copying /home/f1tenth/f1tenth_ws/src/build/drive_test/build/lib/drive_test/__init__.py -> /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test/drive_one_meter.py to drive_one_meter.cpython-310.pyc
+byte-compiling /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/f1tenth/f1tenth_ws/src/install/drive_test/share/ament_index/resource_index/packages
+copying resource/drive_test -> /home/f1tenth/f1tenth_ws/src/install/drive_test/share/ament_index/resource_index/packages
+copying package.xml -> /home/f1tenth/f1tenth_ws/src/install/drive_test/share/drive_test
+running install_egg_info
+Copying ../build/drive_test/drive_test.egg-info to /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/python3.10/site-packages/drive_test-0.0.0-py3.10.egg-info
+running install_scripts
+Installing drive_one_meter script to /home/f1tenth/f1tenth_ws/src/install/drive_test/lib/drive_test
+writing list of installed files to '/home/f1tenth/f1tenth_ws/src/build/drive_test/install.log'

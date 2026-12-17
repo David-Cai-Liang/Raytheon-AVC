@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: cubepursuit2
+Version: 0.1.1
+Summary: Color-based dice and cone detector that localizes detections in the SLAM map
+Maintainer: David Cai Liang
+Maintainer-email: dac828@lehigh.edu
+License: MIT
+Requires-Dist: setuptools
+Dynamic: license
+Dynamic: maintainer
+Dynamic: maintainer-email
+Dynamic: requires-dist
+Dynamic: summary
