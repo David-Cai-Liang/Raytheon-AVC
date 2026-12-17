@@ -305,6 +305,20 @@ class CubePursuit(Node):
         now = time.monotonic()
         lost = now - self.last_seen
         if self.arrived:
+            state = 'PARKED'
+        elif lost <= self.lost_timeout:
+            state = 'PURSUING'
+        elif self.searching or (self.search_enabled and lost >= self.search_delay):
+            state = 'SEARCHING'
+        else:
+            state = 'LOST-STOPPED'
+        goal = ('none' if self.goal is None else
+                f'{math.hypot(*self.goal):.2f}m@{math.degrees(math.atan2(self.goal[1], self.goal[0])):.0f}deg')
+        self.get_logger().info(
+            f'status={state} since_last_detection={lost:.1f}s goal={goal} '
+            f'K={"ok" if self.K is not None else "MISSING"} scan_age={now - self.scan_stamp:.1f}s',
+            throttle_duration_sec=1.0)
+        if self.arrived:
             if lost > self.lost_timeout and self.parked_cube_gone(now):
                 self.arrived = False           # lidar says nothing is ahead any more
                 self.clear_since = None
